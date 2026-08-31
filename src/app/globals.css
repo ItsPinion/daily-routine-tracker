@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #20212b;
+  --card: #ffffff;
+  --card-foreground: #20212b;
+  --popover: #ffffff;
+  --popover-foreground: #20212b;
+  --primary: #5050c5;
+  --primary-foreground: #ffffff;
+  --secondary: #edecf5;
+  --secondary-foreground: #343447;
+  --muted: #f0f1f5;
+  --muted-foreground: #5f616f;
+  --border: #e5e6ec;
+  --border-strong: #cfd1dc;
+  --ring: #6866d6;
+  --destructive: #af3038;
+  --destructive-foreground: #ffffff;
+  --success: #216b57;
+  --success-foreground: #ffffff;
+  --warning: #d78a28;
+  --warning-foreground: #8b4e00;
+  --chart-1: #5050c5;
+  --chart-2: #216b57;
+  --chart-3: #b24b2b;
+  --chart-4: #2e6fa8;
+  --chart-5: #a64267;
+  --chart-6: #755b2f;
+  --chart-7: #666877;
+  --sidebar: #fbfbfd;
+  --sidebar-border: #e9e9ef;
+}
+
+:root[data-theme="dark"] {
+  --background: #111218;
+  --foreground: #f1f2f6;
+  --card: #191a22;
+  --card-foreground: #f1f2f6;
+  --popover: #1d1f29;
+  --popover-foreground: #f1f2f6;
+  --primary: #8f8dff;
+  --primary-foreground: #171820;
+  --secondary: #292b38;
+  --secondary-foreground: #e5e6ed;
+  --muted: #23252f;
+  --muted-foreground: #a3a6b5;
+  --border: #2d303b;
+  --border-strong: #464957;
+  --ring: #9795ff;
+  --destructive: #e98288;
+  --destructive-foreground: #171820;
+  --success: #67c9a9;
+  --success-foreground: #171820;
+  --warning: #dfa04e;
+  --warning-foreground: #f1b866;
+  --chart-1: #8f8dff;
+  --chart-2: #67c9a9;
+  --chart-3: #f19a77;
+  --chart-4: #76b7f0;
+  --chart-5: #e895b3;
+  --chart-6: #d6b36f;
+  --chart-7: #b5b8c6;
+  --sidebar: #15161d;
+  --sidebar-border: #282a34;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --shadow-card: 0 1px 2px rgba(27, 28, 40, 0.025), 0 5px 20px rgba(27, 28, 40, 0.025);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+  color-scheme: light;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(80, 80, 197, 0.2);
+  color: var(--foreground);
+}
+
+.skip-link {
+  top: -5rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.dial-scrollbar {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dial-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

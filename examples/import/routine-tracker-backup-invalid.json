@@ -1,0 +1,20 @@
+{
+  "application": "daily-routine-tracker",
+  "exportedAt": "2026-08-27T10:00:00.000Z",
+  "data": {
+    "schemaVersion": 999,
+    "meta": "must be an object, not a string",
+    "routines": "must be an array",
+    "routineTasks": [],
+    "dailyPlans": [
+      {
+        "id": "broken-plan",
+        "date": "not-a-date"
+      }
+    ],
+    "dailyTaskInstances": [],
+    "projects": [],
+    "goals": [],
+    "settings": null
+  }
+}
