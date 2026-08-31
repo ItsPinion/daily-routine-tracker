@@ -233,7 +233,7 @@ Daily OS was built incrementally across nineteen roadmap milestones. This archiv
 - Complete Arrow, Home, End, Enter, and Escape keyboard behavior for suggestion comboboxes
 - Visible, consistent focus treatment across form controls and switches
 - Safe-area-aware mobile navigation, dialogs, and floating focus timer positioning
-- Loading and ready-state horizontal-overflow checks at the 320px mobile boundary
+- Horizontal-overflow checks for every route at the 320px mobile boundary
 - Accessible active-timer and open-dialog regression coverage
 - Reduced-motion behavior, semantic progress values, and decorative loading-state cleanup
 - Dynamic browser theme color matching the resolved application theme
@@ -241,3 +241,12 @@ Daily OS was built incrementally across nineteen roadmap milestones. This archiv
 - Desktop shell navigation reuses the preloaded client layout online while retaining native service-worker fallbacks offline
 - Final-polish architecture documented in [`docs/final-polish.md`](final-polish.md)
 
+
+### Post-roadmap refinement — placeholder-free navigation
+
+- Every loading skeleton removed, along with the shared `Skeleton` primitive
+- Screens with nothing to show yet render nothing instead of a placeholder layout, so switching pages keeps the workspace calm
+- The first-run progress screen remains the only loading affordance
+- Shared application clock (`src/lib/clock` and `useNow`) that keeps ticking across client navigations so remounted screens have the current time on their first render
+- Per-screen clock granularity (one second for timeline and focus timer, one minute elsewhere) with stable values between ticks
+- Narrow-viewport regression coverage simplified to the single rendered state

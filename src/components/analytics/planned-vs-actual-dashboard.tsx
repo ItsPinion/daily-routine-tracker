@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -23,8 +23,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
 import {
   calculatePlannedVsActual,
   PLAN_ACTUAL_THRESHOLDS,
@@ -32,6 +32,7 @@ import {
   type PlanningObservation,
   type PlanningObservationType,
 } from "@/lib/analytics";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import { addDaysToDateKey, formatDateKey, toLocalDateKey } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
@@ -63,21 +64,10 @@ function ObservationCard({ observation }: { observation: PlanningObservation }) 
   return <div className="rounded-2xl border border-border p-4"><div className="flex items-start gap-3"><span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", presentation.className)}><Icon className="size-4" /></span><div><div className="flex items-center gap-2"><Badge variant="outline">{presentation.label}</Badge><span className="text-[0.625rem] text-muted-foreground">n={observation.sampleSize}</span></div><h3 className="mt-2 text-sm font-semibold">{observation.title}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{observation.detail}</p><p className="mt-2 border-t border-border pt-2 text-[0.625rem] leading-4 text-muted-foreground"><strong className="text-foreground">Evidence:</strong> {observation.evidence}</p></div></div></div>;
 }
 
-function AnalysisLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-40" /><Skeleton className="mt-3 h-11 w-96" /><div className="mt-7 grid gap-3 sm:grid-cols-4">{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-24" />)}</div><Skeleton className="mt-4 h-[420px]" /></div></AppShell>;
-}
-
 export function PlannedVsActualDashboard() {
   const { data, status } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow(CLOCK_MINUTE);
   const [range, setRange] = useState<AnalysisRange>(30);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const today = now ? toLocalDateKey(now) : null;
   const earliest = data?.dailyPlans.map((plan) => plan.date).sort()[0] ?? today;
@@ -94,7 +84,7 @@ export function PlannedVsActualDashboard() {
   );
 
   if (!data || !now || !today || !startDate || !analysis || status === "initializing") {
-    return <AnalysisLoading />;
+    return null;
   }
 
   const chartData: CategoryAnalytics[] = analysis.categories.map((category) => ({

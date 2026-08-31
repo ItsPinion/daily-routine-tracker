@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
+import { CLOCK_MINUTE, CLOCK_SECOND } from "@/lib/clock";
 import { getEffectiveActualDuration } from "@/lib/daily";
 import {
   completeFocusTimerInData,
@@ -21,16 +23,8 @@ export function formatTimerDuration(totalSeconds: number) {
 
 export function useFocusTimer() {
   const { data, updateData } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
   const timer = data?.focusTimer ?? null;
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    if (!timer || timer.status !== "running") return;
-    const interval = window.setInterval(updateClock, 1_000);
-    return () => window.clearInterval(interval);
-  }, [timer]);
+  const now = useNow(timer?.status === "running" ? CLOCK_SECOND : CLOCK_MINUTE);
 
   const snapshot = useMemo(() => {
     if (!data || !timer || !now) return null;

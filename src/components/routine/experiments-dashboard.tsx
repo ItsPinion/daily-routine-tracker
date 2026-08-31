@@ -31,7 +31,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
 import { useExperiments } from "@/hooks/use-experiments";
 import { compareRoutineVersions } from "@/lib/experiments";
@@ -79,10 +78,6 @@ function ComparisonPanel({ comparison }: { comparison: ReturnType<typeof compare
   );
 }
 
-function ExperimentsLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-40" /><Skeleton className="mt-3 h-11 w-80" /><div className="mt-7 grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]"><Skeleton className="h-[420px]" /><Skeleton className="h-[620px]" /></div></div></AppShell>;
-}
-
 export function ExperimentsDashboard() {
   const { data, status } = useAppData();
   const {
@@ -99,7 +94,7 @@ export function ExperimentsDashboard() {
   const [baselineId, setBaselineId] = useState<string | null>(null);
   const [candidateId, setCandidateId] = useState<string | null>(null);
 
-  if (!data || status === "initializing") return <ExperimentsLoading />;
+  if (!data || status === "initializing") return null;
 
   const selectedRoutine = routines.find((routine) => routine.id === selectedRoutineId) ?? routines.find((routine) => routine.id === data.settings.defaultRoutineId) ?? routines[0] ?? null;
   const selectedVersions = versions.filter((version) => version.routineId === selectedRoutine?.id).sort((a, b) => a.activeFrom.localeCompare(b.activeFrom));

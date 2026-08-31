@@ -31,7 +31,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { useAppData } from "@/hooks/use-app-data";
 import { useRoutines } from "@/hooks/use-routines";
@@ -215,21 +214,6 @@ function TaskRow({
   );
 }
 
-function BuilderLoading() {
-  return (
-    <AppShell>
-      <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="mt-3 h-5 w-96 max-w-full" />
-        <div className="mt-7 grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <Skeleton className="h-[420px]" />
-          <Skeleton className="h-[620px]" />
-        </div>
-      </div>
-    </AppShell>
-  );
-}
-
 export function RoutineBuilder() {
   const { status } = useAppData();
   const {
@@ -271,7 +255,7 @@ export function RoutineBuilder() {
     0,
   );
 
-  if (status === "initializing") return <BuilderLoading />;
+  if (status === "initializing") return null;
 
   function openCreateRoutine() {
     setEditingRoutine(null);
@@ -455,9 +439,7 @@ export function RoutineBuilder() {
                 </div>
               )}
             </Card>
-          ) : routines.length > 0 ? (
-            <Skeleton className="h-[540px]" />
-          ) : (
+          ) : routines.length > 0 ? null : (
             <Card className="flex min-h-[520px] items-center justify-center">
               <div className="max-w-md p-8 text-center">
                 <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary"><Repeat2 className="size-6" /></span>

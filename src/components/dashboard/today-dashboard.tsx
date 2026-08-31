@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   AlarmClock,
   ArrowRight,
@@ -29,9 +29,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
 import { useTodayPlan } from "@/hooks/use-today-plan";
+import { CLOCK_SECOND } from "@/lib/clock";
 import { formatLongDate, toLocalDateKey } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { DailyTaskInstance } from "@/types";
@@ -168,29 +169,10 @@ function TaskRow({
   );
 }
 
-function DashboardLoading() {
-  return (
-    <AppShell>
-      <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12">
-        <Skeleton className="h-5 w-64" /><Skeleton className="mt-3 h-11 w-72" />
-        <Skeleton className="mt-7 h-56" />
-        <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(310px,0.75fr)]"><Skeleton className="h-[520px]" /><Skeleton className="h-[420px]" /></div>
-      </div>
-    </AppShell>
-  );
-}
-
 export function TodayDashboard() {
   const { data, status } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow(CLOCK_SECOND);
   const [executionTaskId, setExecutionTaskId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 1_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const date = now ? toLocalDateKey(now) : null;
   const {
@@ -209,7 +191,7 @@ export function TodayDashboard() {
     rescheduleTask,
   } = useTodayPlan(date, now);
 
-  if (!now || !data || status === "initializing" || isPreparing) return <DashboardLoading />;
+  if (!now || !data || status === "initializing" || isPreparing) return null;
 
   if (!metrics?.plan && !candidateRoutine) {
     return (
@@ -224,7 +206,7 @@ export function TodayDashboard() {
     );
   }
 
-  if (!metrics) return <DashboardLoading />;
+  if (!metrics) return null;
 
   const { plan, instances, views, completed, remaining, missed, partial, current, upcoming, progressPercentage, plannedMinutes, actualMinutes } = metrics;
   const actionableTask = current ?? upcoming[0] ?? remaining[0] ?? null;

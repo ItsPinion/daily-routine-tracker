@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   BarChart3,
   BrainCircuit,
@@ -18,8 +18,9 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import { formatDateKey } from "@/lib/dates";
 import {
   calculateRoutineIntelligence,
@@ -117,20 +118,9 @@ function ReadinessRow({ label, value, target, detail }: { label: string; value: 
   return <div><div className="flex items-center justify-between gap-3 text-xs"><span className="font-semibold">{label}</span><span className="text-muted-foreground">{value} / {target}</span></div><Progress value={percentage} className="mt-2 h-1.5" /><p className="mt-1.5 text-[0.625rem] leading-4 text-muted-foreground">{detail}</p></div>;
 }
 
-function IntelligenceLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-32" /><Skeleton className="mt-3 h-11 w-80" /><div className="mt-7 grid gap-3 sm:grid-cols-4">{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-24" />)}</div><div className="mt-4 grid gap-4 xl:grid-cols-2"><Skeleton className="h-[350px]" /><Skeleton className="h-[350px]" /></div></div></AppShell>;
-}
-
 export function IntelligenceDashboard() {
   const { data, status } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const now = useNow(CLOCK_MINUTE);
 
   const intelligence = useMemo(
     () => data && now ? calculateRoutineIntelligence(data, now) : null,
@@ -138,7 +128,7 @@ export function IntelligenceDashboard() {
   );
 
   if (!data || !now || !intelligence || status === "initializing") {
-    return <IntelligenceLoading />;
+    return null;
   }
 
   const { readiness } = intelligence;

@@ -33,7 +33,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
 import { useProjects } from "@/hooks/use-projects";
 import { formatDateKey } from "@/lib/dates";
@@ -62,10 +61,6 @@ function projectStatusVariant(status: ProjectStatus): "success" | "warning" | "d
   return "muted";
 }
 
-function ProjectsLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-32" /><Skeleton className="mt-3 h-11 w-80" /><div className="mt-7 grid gap-3 sm:grid-cols-4">{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-24" />)}</div><div className="mt-4 grid gap-4 xl:grid-cols-2"><Skeleton className="h-[430px]" /><Skeleton className="h-[430px]" /></div></div></AppShell>;
-}
-
 export function ProjectsDashboard() {
   const { status } = useAppData();
   const {
@@ -79,7 +74,7 @@ export function ProjectsDashboard() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
 
-  if (status === "initializing") return <ProjectsLoading />;
+  if (status === "initializing") return null;
 
   const filtered = summaries.filter(({ project }) => {
     if (filter === "completed") return project.status === "completed";

@@ -112,17 +112,15 @@ test("all routes avoid horizontal page overflow at 320px", async ({ page }, test
   for (const route of applicationRoutes) {
     await page.goto(route);
     await page.locator("main").waitFor();
-    for (const state of ["initial", "ready"] as const) {
-      if (state === "ready") await page.locator("h1").waitFor();
-      const dimensions = await page.evaluate(() => ({
-        clientWidth: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-      }));
-      expect(
-        dimensions.scrollWidth,
-        `${route} (${state}) expands the page to ${dimensions.scrollWidth}px at a ${dimensions.clientWidth}px viewport`,
-      ).toBeLessThanOrEqual(dimensions.clientWidth + 1);
-    }
+    await page.locator("h1").waitFor();
+    const dimensions = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(
+      dimensions.scrollWidth,
+      `${route} expands the page to ${dimensions.scrollWidth}px at a ${dimensions.clientWidth}px viewport`,
+    ).toBeLessThanOrEqual(dimensions.clientWidth + 1);
   }
 });
 

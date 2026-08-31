@@ -53,14 +53,20 @@ Suggestion inputs follow combobox keyboard conventions:
 
 Semantic light-theme colors were strengthened for text contrast on page, card, muted, and tinted surfaces. Dark-theme action foregrounds are now distinct from dark-theme accent text so both filled controls and tinted labels retain sufficient contrast.
 
-Mobile navigation, bottom-sheet dialogs, and the floating focus timer account for device safe-area insets. Reusable loading skeletons cannot exceed their container width. Regression coverage checks both loading and ready states across all routes at a 320px viewport and verifies the active focus timer at that boundary.
+Mobile navigation, bottom-sheet dialogs, and the floating focus timer account for device safe-area insets. Regression coverage checks every route at a 320px viewport for horizontal overflow and verifies the active focus timer at that boundary.
+
+### No placeholder skeletons
+
+The application no longer renders loading skeletons anywhere. Every route is preloaded behind the first-run progress screen, and local data is read synchronously from a single provider, so a screen that has nothing to show yet renders nothing at all instead of flashing a placeholder layout that never matches the real page.
+
+A single application-wide clock (`src/lib/clock`, consumed through `useNow`) supports this. It lives outside React and keeps ticking across client navigations, so a newly mounted screen already knows the current time during its first render. Screens request the granularity they need — one second for the timeline and focus timer, one minute elsewhere — and receive a stable `Date` between ticks, which keeps derived analytics memoized. The clock reports `null` only during server rendering and the initial hydration pass, which happen behind the preload screen.
 
 Form controls use a more visible focus ring. Reduced-motion preferences continue to suppress non-essential animations and transitions globally.
 
 ## Semantic refinements
 
 - Progress bars expose both numeric values and percentage value text.
-- Skeleton placeholders are hidden from assistive technology.
+- Screens with nothing to render yet render nothing, so assistive technology never announces placeholder content.
 - Decorative shell and combobox icons are excluded from the accessibility tree.
 - Connectivity status is a polite live status on mobile.
 - Browser theme color follows the resolved light or dark application theme.

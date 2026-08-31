@@ -31,7 +31,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
 import { useGoals } from "@/hooks/use-goals";
 import { formatDateKey, parseLocalDateKey, toLocalDateKey } from "@/lib/dates";
@@ -72,10 +71,6 @@ function modeLabel(mode: Goal["progressMode"]) {
   return "Combined";
 }
 
-function GoalsLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-28" /><Skeleton className="mt-3 h-11 w-72" /><div className="mt-7 grid gap-3 sm:grid-cols-3">{[0, 1, 2].map((item) => <Skeleton key={item} className="h-24" />)}</div><div className="mt-4 grid gap-4 xl:grid-cols-2"><Skeleton className="h-[420px]" /><Skeleton className="h-[420px]" /></div></div></AppShell>;
-}
-
 export function GoalsDashboard() {
   const { status } = useAppData();
   const {
@@ -89,7 +84,7 @@ export function GoalsDashboard() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
 
-  if (status === "initializing") return <GoalsLoading />;
+  if (status === "initializing") return null;
 
   const filtered = summaries.filter(({ goal }) => {
     if (filter === "completed") return goal.status === "completed";

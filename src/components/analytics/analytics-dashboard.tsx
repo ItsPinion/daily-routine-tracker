@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -31,8 +31,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
 import { useTodayPlan } from "@/hooks/use-today-plan";
 import {
   calculateDailyAnalytics,
@@ -42,6 +42,7 @@ import {
   type MonthlyAnalytics,
   type WeeklyAnalytics,
 } from "@/lib/analytics";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import {
   addDaysToDateKey,
   formatDateKey,
@@ -230,22 +231,11 @@ function MonthlyView({ analytics, weekStartsOn }: { analytics: MonthlyAnalytics;
   );
 }
 
-function AnalyticsLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-32" /><Skeleton className="mt-3 h-11 w-80" /><div className="mt-7 grid gap-3 sm:grid-cols-4">{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-24" />)}</div><div className="mt-4 grid gap-4 xl:grid-cols-2"><Skeleton className="h-[380px]" /><Skeleton className="h-[380px]" /></div></div></AppShell>;
-}
-
 export function AnalyticsDashboard() {
   const { data, status } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow(CLOCK_MINUTE);
   const [mode, setMode] = useState<AnalyticsMode>("daily");
   const [anchorDate, setAnchorDate] = useState<string | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const today = now ? toLocalDateKey(now) : null;
   const anchor = anchorDate ?? today;
@@ -254,7 +244,7 @@ export function AnalyticsDashboard() {
   const weekly = useMemo(() => data && anchor && now ? calculateWeeklyAnalytics(data, anchor, now) : null, [anchor, data, now]);
   const monthly = useMemo(() => data && anchor && now ? calculateMonthlyAnalytics(data, anchor.slice(0, 7), now) : null, [anchor, data, now]);
 
-  if (!data || !now || !today || !anchor || status === "initializing" || todayPlan.isPreparing) return <AnalyticsLoading />;
+  if (!data || !now || !today || !anchor || status === "initializing" || todayPlan.isPreparing) return null;
 
   const movePeriod = (direction: -1 | 1) => {
     const next = mode === "daily" ? addDaysToDateKey(anchor, direction) : mode === "weekly" ? addDaysToDateKey(anchor, direction * 7) : addMonthsToDate(anchor, direction);

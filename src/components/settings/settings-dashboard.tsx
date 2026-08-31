@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import {
   Bell,
   Check,
@@ -26,12 +25,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
 import { usePwa } from "@/hooks/use-pwa";
 import { useSettings } from "@/hooks/use-settings";
 import { APP_PHASE, APP_VERSION } from "@/lib/app-info";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import { formatBytes } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import type { AppSettings } from "@/types";
@@ -46,10 +46,6 @@ const THEMES: Array<{
   { value: "dark", label: "Dark", description: "Always use the dark palette", icon: Moon },
   { value: "system", label: "System", description: "Follow this device", icon: Monitor },
 ];
-
-function SettingsLoading() {
-  return <AppShell><div className="mx-auto max-w-[1200px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-28" /><Skeleton className="mt-3 h-11 w-72" /><div className="mt-7 grid gap-4 lg:grid-cols-2"><Skeleton className="h-[340px]" /><Skeleton className="h-[340px]" /><Skeleton className="h-[300px]" /><Skeleton className="h-[300px]" /></div></div></AppShell>;
-}
 
 function formatTimestamp(timestamp: string | null) {
   if (!timestamp) return "Never";
@@ -77,16 +73,9 @@ export function SettingsDashboard() {
     registrationError,
     install,
   } = usePwa();
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow(CLOCK_MINUTE);
 
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  if (!data || !settings || status === "initializing") return <SettingsLoading />;
+  if (!data || !settings || status === "initializing") return null;
 
   const totalRecords =
     data.routines.length +

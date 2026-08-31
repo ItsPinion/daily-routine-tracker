@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -20,8 +20,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import { formatLongDate, formatTime } from "@/lib/dates";
 import { formatBytes } from "@/lib/utils";
 
@@ -30,26 +31,6 @@ function getGreeting(date: Date) {
   if (hour < 12) return "Good morning";
   if (hour < 17) return "Good afternoon";
   return "Good evening";
-}
-
-function LoadingDashboard() {
-  return (
-    <AppShell>
-      <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 lg:py-8 xl:px-12">
-        <Skeleton className="h-5 w-52" />
-        <Skeleton className="mt-4 h-10 w-80 max-w-full" />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[0, 1, 2].map((item) => (
-            <Skeleton key={item} className="h-28" />
-          ))}
-        </div>
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.8fr)]">
-          <Skeleton className="h-[430px]" />
-          <Skeleton className="h-[430px]" />
-        </div>
-      </div>
-    </AppShell>
-  );
 }
 
 function StorageAlert({ status, message }: { status: "corrupted" | "unavailable"; message: string | null }) {
@@ -98,14 +79,7 @@ function MetricCard({
 
 export function FoundationDashboard() {
   const { data, status, origin, message, approximateUsage } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const now = useNow(CLOCK_MINUTE);
 
   const activeRoutine = useMemo(() => {
     if (!data) return null;
@@ -120,7 +94,7 @@ export function FoundationDashboard() {
       .sort((a, b) => a.order - b.order);
   }, [activeRoutine, data]);
 
-  if (status === "initializing" || !data) return <LoadingDashboard />;
+  if (status === "initializing" || !data) return null;
 
   const isStorageReady = status === "ready";
   const activeRoutines = data.routines.filter((routine) => routine.isActive).length;

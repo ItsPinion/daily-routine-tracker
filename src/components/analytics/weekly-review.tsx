@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -26,8 +26,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAppData } from "@/hooks/use-app-data";
+import { useNow } from "@/hooks/use-now";
+import { CLOCK_MINUTE } from "@/lib/clock";
 import {
   addDaysToDateKey,
   formatDateKey,
@@ -134,21 +135,10 @@ function DayRow({ day, date }: { day: WeeklyReviewModel["days"][number]; date: s
   );
 }
 
-function ReviewLoading() {
-  return <AppShell><div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-7 lg:px-9 xl:px-12"><Skeleton className="h-5 w-40" /><Skeleton className="mt-3 h-11 w-80" /><Skeleton className="mt-7 h-52" /><div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-24" />)}</div></div></AppShell>;
-}
-
 export function WeeklyReview() {
   const { data, status } = useAppData();
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow(CLOCK_MINUTE);
   const [selectedAnchor, setSelectedAnchor] = useState<string | null>(null);
-
-  useEffect(() => {
-    const updateClock = () => setNow(new Date());
-    updateClock();
-    const timer = window.setInterval(updateClock, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const today = now ? toLocalDateKey(now) : null;
   const latestAnchor = today && data
@@ -161,7 +151,7 @@ export function WeeklyReview() {
   );
 
   if (!data || !now || !today || !latestAnchor || !anchor || !review || status === "initializing") {
-    return <ReviewLoading />;
+    return null;
   }
 
   const isLatest = anchor === latestAnchor;
