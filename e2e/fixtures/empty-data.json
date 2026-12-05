@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 9,
+  "meta": {
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z",
+    "lastExportedAt": null
+  },
+  "routines": [],
+  "routineTasks": [],
+  "routineVersions": [],
+  "dailyPlans": [],
+  "dailyTaskInstances": [],
+  "dailyLogs": [],
+  "focusTimer": null,
+  "projects": [],
+  "goals": [],
+  "settings": {
+    "theme": "system",
+    "defaultRoutineId": null,
+    "weekStartsOn": 1,
+    "timeFormat": "12h",
+    "notifications": {
+      "taskReminders": false,
+      "routineReminders": false,
+      "dailyPlanning": false,
+      "weeklyReview": false,
+      "dailyPlanningTime": "08:00",
+      "weeklyReviewDay": 0,
+      "weeklyReviewTime": "18:00"
+    }
+  }
+}

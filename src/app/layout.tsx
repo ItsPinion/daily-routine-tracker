@@ -5,15 +5,16 @@ import { NotificationScheduler } from "@/components/notifications/notification-s
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { AppDataEffects } from "@/components/storage/app-data-effects";
 import { StorageProvider } from "@/components/storage/storage-provider";
+import { APP_NAME, APP_TAGLINE } from "@/lib/app-info";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Daily OS",
-    template: "%s · Daily OS",
+    default: APP_NAME,
+    template: `%s · ${APP_NAME}`,
   },
-  description: "A private, offline-first daily routine and productivity tracker.",
-  applicationName: "Daily OS",
+  description: APP_TAGLINE,
+  applicationName: APP_NAME,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

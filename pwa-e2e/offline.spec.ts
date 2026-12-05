@@ -25,12 +25,15 @@ test("installs the application shell and supports clean offline startup and navi
   await page.waitForLoadState("networkidle");
   expect([...preloadedRoutes].sort()).toEqual([
     "/",
+    "/about",
     "/analytics",
     "/analytics/planned-vs-actual",
     "/data",
     "/experiments",
     "/goals",
+    "/help",
     "/insights",
+    "/privacy",
     "/projects",
     "/routines",
     "/settings",

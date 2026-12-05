@@ -3,6 +3,8 @@
   <h1>Daily OS</h1>
   <p><strong>A private, offline-first workspace for planning routines, executing daily work, and learning from real activity.</strong></p>
   <p>Frontend only · Local-first · Installable PWA · No account · No cloud · No API dependency</p>
+  <p><a href="https://itspinions-daily-routine-tracker.vercel.app">Open the live app</a> · <a href="https://github.com/ItsPinion/daily-routine-tracker">Source code</a> · <a href="https://github.com/ItsPinion/daily-routine-tracker/issues">Report a bug</a></p>
+  <p><img src="https://github.com/ItsPinion/daily-routine-tracker/actions/workflows/ci.yml/badge.svg" alt="CI status" /></p>
 </div>
 
 ---
@@ -14,18 +16,22 @@ It is designed as a serious personal productivity application rather than a coll
 ## Contents
 
 - [Why Daily OS](#why-daily-os)
+- [Live product](#live-product)
+- [Screenshots](#screenshots)
 - [Key capabilities](#key-capabilities)
 - [How it works](#how-it-works)
 - [Getting started](#getting-started)
 - [Production and PWA usage](#production-and-pwa-usage)
 - [Application workspaces](#application-workspaces)
 - [Data ownership and recovery](#data-ownership-and-recovery)
+- [Privacy and support](#privacy-and-support)
 - [Architecture](#architecture)
 - [Project structure](#project-structure)
 - [Technology](#technology)
 - [Testing and quality](#testing-and-quality)
 - [Available scripts](#available-scripts)
 - [Documentation](#documentation)
+- [Repository policies](#repository-policies)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
 - [Release information](#release-information)
@@ -40,6 +46,22 @@ Many routine applications either store only a mutable checklist or require an ac
 - **Calculate from evidence.** Scores, charts, patterns, goals, and reviews come from persisted local records.
 - **Stay private and portable.** The complete application document can be exported, validated, merged, replaced, or cleared by the user.
 - **Keep working offline.** Application routes and local assets are precached for installed use without an internet connection.
+
+## Live product
+
+Use Daily OS at **[itspinions-daily-routine-tracker.vercel.app](https://itspinions-daily-routine-tracker.vercel.app)**. The hosted app is served over HTTPS and can be installed as a PWA in supported browsers.
+
+Daily OS is local-first: the hosted site delivers application code, while your routines and activity records remain in the browser profile where you use it. Export a backup before clearing browser site data or moving to another device.
+
+## Screenshots
+
+**Today — first-run guidance**
+
+![Daily OS Today workspace](docs/images/daily-os-dashboard.png)
+
+**Routine builder**
+
+![Daily OS routine builder](docs/images/daily-os-routines.png)
 
 ## Key capabilities
 
@@ -121,14 +143,14 @@ All business calculations run in the browser. Next.js performs build-time preren
 
 ### Requirements
 
-- Node.js 20 or newer
+- Node.js 22 or newer (same major version used by CI)
 - npm 10 or newer
 - A modern browser with `localStorage`
 
 ### Install and run in development
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ItsPinion/daily-routine-tracker.git
 cd daily-routine-tracker
 npm ci
 npm run dev
@@ -191,6 +213,9 @@ Install prompts are controlled by the browser and may be suppressed inside embed
 | Experiments | `/experiments` | Compare immutable routine versions by date range |
 | Data | `/data` | Export, import, recover, or clear local data |
 | Settings | `/settings` | Configure appearance, planning, time, and offline behavior |
+| About | `/about` | Product identity, release information, and credits |
+| Help | `/help` | First routine, daily workflow, installation, backups, and troubleshooting |
+| Privacy | `/privacy` | Local data ownership, network behavior, and browser permissions |
 
 ## Data ownership and recovery
 
@@ -233,6 +258,12 @@ Corrupt primary data is left untouched whenever possible. The repository becomes
 ### Back up before clearing browser data
 
 Browser site-data controls remove the main document and recovery keys together. Export a JSON backup from the **Data** workspace before clearing site data, changing browser profiles, or moving to another device.
+
+## Privacy and support
+
+Daily OS stores personal records in browser `localStorage`. It does not require an account, operate a cloud database for user records, or synchronize between devices. Read the [privacy explanation](docs/privacy.md) for storage, network, permission, and data deletion details.
+
+For practical instructions, use the in-app [Help guide](/help) or the [public user guide](docs/user-guide.md). To report a reproducible bug or request a feature, use [GitHub Issues](https://github.com/ItsPinion/daily-routine-tracker/issues). Contributions should follow [CONTRIBUTING.md](CONTRIBUTING.md), security issues should follow [SECURITY.md](SECURITY.md), and project participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Architecture
 
@@ -378,8 +409,21 @@ The current release-gate record is available in [`docs/release-verification.md`]
 | [`offline-pwa.md`](docs/offline-pwa.md) | Manifest, caching, connectivity, and preload architecture |
 | [`final-polish.md`](docs/final-polish.md) | Accessibility and responsive interaction behavior |
 | [`release-verification.md`](docs/release-verification.md) | Current release-gate results and known verification limitations |
+| [`user-guide.md`](docs/user-guide.md) | First routine, daily workflow, installation, backup, restore, and troubleshooting |
+| [`privacy.md`](docs/privacy.md) | Local storage, network behavior, permissions, and data ownership |
+| [`release-readiness-audit.md`](docs/release-readiness-audit.md) | 1.0.0 baseline audit and remaining launch work |
+| [`release-process.md`](docs/release-process.md) | Repeatable prepare, verify, tag, publish, deploy, and rollback process |
 | [`phase-0-18-verification.md`](docs/phase-0-18-verification.md) | Historical August 27, 2026 Phase 0–18 verification (schema v8) |
 | [`release-history.md`](docs/release-history.md) | Detailed implementation milestones |
+
+## Repository policies
+
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security vulnerability reporting](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+
+**License:** No source license has been selected or added. Public repository visibility does not grant explicit permission to reuse, modify, or redistribute the code. A license will be added only after the project owner chooses the intended terms.
 
 ## Known limitations
 
@@ -421,9 +465,12 @@ npx playwright install-deps chromium
 | Item | Value |
 | --- | --- |
 | Application version | `0.18.0` |
-| Roadmap status | Phases 0–18 complete |
+| Release status | Development |
+| Release title (target) | Daily OS 1.0 — Stable Release |
+| Target stable release | `1.0.0` |
+| Git tag | Not published |
 | Storage schema | `9` |
 | Score algorithm | `v2` |
 | Runtime model | Frontend-only, local-first PWA |
 
-Detailed milestone history has moved to [`docs/release-history.md`](docs/release-history.md), keeping this README focused on the product and how to operate it.
+Detailed milestone history is available in [`docs/release-history.md`](docs/release-history.md). For launch preparation, see the [release-readiness audit](docs/release-readiness-audit.md) and [release process](docs/release-process.md).

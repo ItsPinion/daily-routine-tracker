@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { APP_NAME, APP_TAGLINE } from "@/lib/app-info";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Daily OS — Routine Tracker",
-    short_name: "Daily OS",
-    description: "A private, offline-first daily routine and productivity tracker.",
+    name: `${APP_NAME} — Personal Routine & Productivity`,
+    short_name: APP_NAME,
+    description: APP_TAGLINE,
     start_url: "/",
     scope: "/",
     display: "standalone",

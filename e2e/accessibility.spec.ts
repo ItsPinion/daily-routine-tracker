@@ -14,6 +14,9 @@ const applicationRoutes = [
   "/experiments",
   "/data",
   "/settings",
+  "/about",
+  "/help",
+  "/privacy",
 ] as const;
 
 async function expectNoAxeViolations(page: import("@playwright/test").Page) {

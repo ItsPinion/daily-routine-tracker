@@ -11,4 +11,7 @@ export const APPLICATION_ROUTE_HREFS = [
   "/experiments",
   "/data",
   "/settings",
+  "/about",
+  "/help",
+  "/privacy",
 ] as const;

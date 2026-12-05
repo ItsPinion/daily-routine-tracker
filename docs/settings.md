@@ -40,4 +40,4 @@ Export/import/clear logic remains centralized in the Data Management workspace.
 
 ## Storage and application information
 
-The Settings page shows approximate encoded JSON size, entity-record count, storage schema version, namespace, creation/update/export timestamps, application version, and current roadmap phase.
+The Settings page shows approximate encoded JSON size, entity-record count, storage schema version, namespace, creation/update/export timestamps, application version, and release status. Links to About, Help, Privacy, and GitHub feedback are available at the bottom of the page.

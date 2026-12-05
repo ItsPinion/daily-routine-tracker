@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "./test";
+import { APP_VERSION } from "../src/lib/app-info";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -66,7 +67,7 @@ test("persists appearance, planning, time, and notification settings", async ({ 
   await expect(page.getByLabel("Daily planning time")).toHaveValue("07:15");
   await expect(page.getByLabel("Weekly review time")).toHaveValue("18:30");
   await expect(page.getByLabel("Weekly review day")).toHaveValue("2");
-  await expect(page.getByText("Daily OS 0.18.0", { exact: true })).toBeVisible();
+  await expect(page.getByText(`Daily OS ${APP_VERSION}`, { exact: true })).toBeVisible();
   await expect(page.getByText("No cloud connection", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Export data" })).toHaveAttribute("href", "/data#export");
   await expect(page.getByRole("link", { name: "Import data" })).toHaveAttribute("href", "/data#import");
