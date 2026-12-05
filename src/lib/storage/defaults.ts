@@ -8,7 +8,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
   timeFormat: "12h",
   notifications: {
     taskReminders: false,
-    dailyReview: false,
+    routineReminders: false,
+    dailyPlanning: false,
+    weeklyReview: false,
+    dailyPlanningTime: "08:00",
+    weeklyReviewDay: 0,
+    weeklyReviewTime: "18:00",
   },
 };
 

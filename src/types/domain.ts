@@ -265,7 +265,12 @@ export interface Goal extends TimestampedEntity {
 
 export interface NotificationPreferences {
   taskReminders: boolean;
-  dailyReview: boolean;
+  routineReminders: boolean;
+  dailyPlanning: boolean;
+  weeklyReview: boolean;
+  dailyPlanningTime: string;
+  weeklyReviewDay: number;
+  weeklyReviewTime: string;
 }
 
 export interface AppSettings {

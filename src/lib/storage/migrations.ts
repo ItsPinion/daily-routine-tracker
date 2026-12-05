@@ -376,6 +376,27 @@ function migrateV7ToV8(candidate: unknown): unknown {
   };
 }
 
+/** v9 adds independently configurable notification types and schedule times. */
+function migrateV8ToV9(candidate: unknown): unknown {
+  if (!isRecord(candidate)) return candidate;
+  const settings = isRecord(candidate.settings) ? candidate.settings : {};
+  const oldNotifications = isRecord(settings.notifications) ? settings.notifications : {};
+  const notifications = {
+    taskReminders: oldNotifications.taskReminders === true,
+    routineReminders: false,
+    dailyPlanning: oldNotifications.dailyReview === true,
+    weeklyReview: false,
+    dailyPlanningTime: "08:00",
+    weeklyReviewDay: 0,
+    weeklyReviewTime: "18:00",
+  };
+  return {
+    ...candidate,
+    schemaVersion: 9,
+    settings: { ...settings, notifications },
+  };
+}
+
 export function migrateToCurrent(candidate: unknown, now = new Date()): MigrationResult {
   const initialVersion = detectVersion(candidate);
 
@@ -432,6 +453,12 @@ export function migrateToCurrent(candidate: unknown, now = new Date()): Migratio
     if (version === 7) {
       migrated = migrateV7ToV8(migrated);
       version = 8;
+      continue;
+    }
+
+    if (version === 8) {
+      migrated = migrateV8ToV9(migrated);
+      version = 9;
       continue;
     }
 

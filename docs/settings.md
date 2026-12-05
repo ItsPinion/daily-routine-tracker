@@ -22,9 +22,11 @@ The resolved theme is applied to `document.documentElement.dataset.theme`; no ex
 - `24h` uses locale-aware 24-hour clocks.
 - Stored schedule values remain canonical `HH:mm`; only presentation changes.
 
-## Notification preferences
+## Notifications
 
-Task reminder and daily-review switches persist preference values only. Phase 16 does not request notification permission or schedule notifications, so enabling a preference cannot create a misleading system-level promise.
+Notification preferences are part of the versioned settings object (schema v9). Browser permission is requested only after the user explicitly enables notifications. Task reminders fire five minutes before scheduled tasks; routine reminders fire fifteen minutes before the first pending task; daily planning and weekly review use their configured local times.
+
+The local scheduler reconciles when the app starts, receives updated data, regains focus, or becomes visible. Pending timers are cleared and rebuilt when preferences or plans change. Notification delivery uses the service worker when available and opens the relevant route when clicked. Browser timers are best-effort: browsers can suspend a page or delay timers while the device sleeps, so this implementation does not promise OS-level delivery when the app is fully closed.
 
 ## Data controls
 

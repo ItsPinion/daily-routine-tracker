@@ -78,7 +78,7 @@ describe("storage migrations", () => {
     const migratedLog = parsed.dailyLogs[0];
 
     expect(migration.migratedFrom).toBe(1);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.dailyPlans[0].taskInstanceIds).toEqual(["legacy_instance"]);
     expect(migratedInstance.snapshot.routineName).toBe("College day");
     expect(migratedInstance.snapshot.projectName).toBe("Portfolio refresh");
@@ -107,7 +107,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(2);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.dailyPlans).toHaveLength(1);
     expect(parsed.dailyPlans[0].taskInstanceIds).toHaveLength(7);
   });
@@ -134,7 +134,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(3);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.dailyTaskInstances[0].scheduledStartOverride).toBeNull();
     expect(parsed.dailyTaskInstances[0].snapshot.scheduledStart).toBe(originalPlannedStart);
   });
@@ -153,7 +153,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(4);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.goals[0].manualValue).toBe(8.5);
     expect(parsed.goals[0].currentValue).toBe(8.5);
     expect(parsed.goals[0].progressMode).toBe("manual");
@@ -174,7 +174,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(5);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.projects[0].progressMode).toBe("manual");
     expect(parsed.projects[0].manualProgress).toBe(0);
     expect(parsed.projects[0].progress).toBe(0);
@@ -198,7 +198,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(6);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.focusTimer?.instanceId).toBe(running.id);
     expect(parsed.focusTimer?.status).toBe("running");
     expect(parsed.focusTimer?.segmentStartedAt).toBe(now.toISOString());
@@ -226,7 +226,7 @@ describe("storage migrations", () => {
     const parsed = appDataSchema.parse(migration.candidate);
 
     expect(migration.migratedFrom).toBe(7);
-    expect(parsed.schemaVersion).toBe(8);
+    expect(parsed.schemaVersion).toBe(9);
     expect(parsed.routineVersions).toEqual([]);
     expect(parsed.dailyPlans[0].routineVersionId).toBeNull();
     expect(parsed.dailyPlans[0].routineVersionNumber).toBeNull();

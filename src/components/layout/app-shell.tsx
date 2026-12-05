@@ -18,7 +18,6 @@ import {
   ListChecks,
   Repeat2,
   Settings2,
-  Sparkles,
 } from "lucide-react";
 import { FocusTimerBar } from "@/components/tasks/focus-timer-bar";
 import { Badge } from "@/components/ui/badge";
@@ -173,14 +172,6 @@ function Sidebar() {
       <div className="flex flex-1 flex-col gap-7 overflow-y-auto px-3 py-5">
         <NavigationGroup label="Workspace" items={primaryNavigation} />
         <NavigationGroup label="Plan & reflect" items={planningNavigation} />
-      </div>
-      <div className="m-3 rounded-2xl border border-primary/10 bg-primary/[0.055] p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <div className="grid size-8 place-items-center rounded-lg bg-card text-primary shadow-sm"><Sparkles className="size-4" aria-hidden="true" /></div>
-          <Badge variant="outline" className="bg-card/70 text-[0.5625rem] uppercase tracking-wider">Phase 18</Badge>
-        </div>
-        <p className="text-xs font-semibold text-foreground">Final polish complete</p>
-        <p className="mt-1.5 text-[0.6875rem] leading-5 text-muted-foreground">Accessible, responsive, and offline-ready.</p>
       </div>
       <div className="border-t border-sidebar-border p-3">
         <AppNavigationLink href="/settings" aria-current={isCurrentPath(pathname, "/settings") ? "page" : undefined} className={cn("flex h-10 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring", isCurrentPath(pathname, "/settings") ? "bg-primary/9 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>

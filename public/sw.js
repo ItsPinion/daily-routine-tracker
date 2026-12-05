@@ -1,39 +1,39 @@
 /* Generated after build. Do not edit manually. */
 const CACHE_PREFIX = "daily-os-shell-";
-const CACHE_NAME = CACHE_PREFIX + "8cd243553cef";
+const CACHE_NAME = CACHE_PREFIX + "fc444823650f";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   "/",
-  "/_next/static/chunks/0an62658corpo.js",
+  "/_next/static/FV8wFYfT66hRaUlePDAfP/_buildManifest.js",
+  "/_next/static/FV8wFYfT66hRaUlePDAfP/_clientMiddlewareManifest.js",
+  "/_next/static/FV8wFYfT66hRaUlePDAfP/_ssgManifest.js",
+  "/_next/static/chunks/03op7n4k93s17.css",
+  "/_next/static/chunks/04jd0mcxg5wsh.js",
+  "/_next/static/chunks/05e7amji--_5a.js",
   "/_next/static/chunks/0cz1d0mv5g_q7.js",
-  "/_next/static/chunks/0dag5l5u4-e-0.js",
-  "/_next/static/chunks/0ebqal8bp7ehe.js",
-  "/_next/static/chunks/0fwsn7qc6n5c8.js",
+  "/_next/static/chunks/0ebl1s2-6ojco.js",
   "/_next/static/chunks/0g8duur3l8bi5.js",
   "/_next/static/chunks/0i54abk9w7e7z.js",
-  "/_next/static/chunks/0wti99ln_14u4.js",
+  "/_next/static/chunks/0i_ujapqvd96q.js",
   "/_next/static/chunks/0yojtalkcl2j4.js",
-  "/_next/static/chunks/1-5ayhsvjcgtl.js",
-  "/_next/static/chunks/1211ipwbuiixt.js",
-  "/_next/static/chunks/1u0w5qv7n3jbh.js",
+  "/_next/static/chunks/1g3wm5of6zard.js",
+  "/_next/static/chunks/1p6s-tm_lufv4.js",
+  "/_next/static/chunks/1sc5r_mu_e6kt.js",
+  "/_next/static/chunks/1vod3h5unwdvx.js",
   "/_next/static/chunks/1xhch5oqaxv04.js",
-  "/_next/static/chunks/21qfucvvyr61y.css",
   "/_next/static/chunks/228zj287cfotq.js",
-  "/_next/static/chunks/238b_do-a8hzm.js",
+  "/_next/static/chunks/24ei_wgziz4uk.js",
   "/_next/static/chunks/26evtfu8v1tn6.js",
+  "/_next/static/chunks/2fm_dw43ders-.js",
   "/_next/static/chunks/2i51e627rllld.js",
-  "/_next/static/chunks/2qi5hkyt7dsew.js",
-  "/_next/static/chunks/2ztonmz8t0q7k.js",
-  "/_next/static/chunks/31oma-86w5fqk.js",
   "/_next/static/chunks/3byuobrkyz9bj.js",
   "/_next/static/chunks/3fntmmi971322.js",
   "/_next/static/chunks/3le81yv4yinhb.js",
   "/_next/static/chunks/3mc6dra1m0098.js",
+  "/_next/static/chunks/3p3if39433mdg.js",
   "/_next/static/chunks/3qlm0iewdlg0j.js",
+  "/_next/static/chunks/3x34l3cansspy.js",
   "/_next/static/chunks/turbopack-04msm49j-xsx_.js",
-  "/_next/static/i9f7A6Oym51zeWhrbrw8A/_buildManifest.js",
-  "/_next/static/i9f7A6Oym51zeWhrbrw8A/_clientMiddlewareManifest.js",
-  "/_next/static/i9f7A6Oym51zeWhrbrw8A/_ssgManifest.js",
   "/_next/static/media/favicon.2vob68tjqpejf.ico",
   "/analytics",
   "/analytics/planned-vs-actual",
@@ -162,4 +162,20 @@ self.addEventListener("fetch", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = event.notification.data?.url || "/";
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if ("focus" in client) {
+        await client.focus();
+        if ("navigate" in client) await client.navigate(target);
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
 });

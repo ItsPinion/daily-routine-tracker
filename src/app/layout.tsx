@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppRoutePreloader } from "@/components/navigation/app-route-preloader";
+import { NotificationScheduler } from "@/components/notifications/notification-scheduler";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { AppDataEffects } from "@/components/storage/app-data-effects";
 import { StorageProvider } from "@/components/storage/storage-provider";
@@ -37,10 +38,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body data-storage-schema="8">
+      <body data-storage-schema="9">
         <PwaProvider>
           <StorageProvider>
             <AppDataEffects />
+            <NotificationScheduler />
             <AppRoutePreloader>{children}</AppRoutePreloader>
           </StorageProvider>
         </PwaProvider>

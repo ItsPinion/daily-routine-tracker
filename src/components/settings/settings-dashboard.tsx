@@ -78,6 +78,21 @@ export function SettingsDashboard() {
     install,
   } = usePwa();
   const [now, setNow] = useState<Date | null>(null);
+  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | "unsupported">("default");
+
+  useEffect(() => {
+    setNotificationPermission("Notification" in window ? Notification.permission : "unsupported");
+  }, []);
+
+  const enableNotifications = async () => {
+    if (!("Notification" in window)) {
+      setNotificationPermission("unsupported");
+      return;
+    }
+    const permission = await Notification.requestPermission();
+    setNotificationPermission(permission);
+    window.dispatchEvent(new Event("daily-os:notification-permission"));
+  };
 
   useEffect(() => {
     const updateClock = () => setNow(new Date());
@@ -117,7 +132,32 @@ export function SettingsDashboard() {
 
           <Card><CardHeader><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-warning/10 text-warning-foreground"><Clock3 className="size-5" /></span><div><CardTitle>Time format</CardTitle><CardDescription>Choose how clocks and scheduled times are presented.</CardDescription></div></div></CardHeader><CardContent><div className="grid grid-cols-2 rounded-xl bg-muted p-1">{[["12h", "12-hour"], ["24h", "24-hour"]].map(([value, label]) => <button key={value} type="button" aria-pressed={settings.timeFormat === value} onClick={() => updateSettings({ timeFormat: value as "12h" | "24h" })} className={cn("rounded-lg px-3 py-2 text-xs font-semibold", settings.timeFormat === value ? "bg-card shadow-sm" : "text-muted-foreground")}>{label}</button>)}</div><div className="mt-4 flex items-center justify-between rounded-xl border border-border bg-muted/25 p-4"><div><p className="text-[0.625rem] font-bold uppercase tracking-wider text-muted-foreground">Preview</p><p className="mt-1 font-mono text-xl font-bold">{timePreview}</p></div><Clock3 className="size-5 text-muted-foreground" /></div></CardContent></Card>
 
-          <Card><CardHeader><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Bell className="size-5" /></span><div><CardTitle>Notification preferences</CardTitle><CardDescription>Store reminder choices locally for future notification support.</CardDescription></div></div></CardHeader><CardContent className="space-y-3"><div className="flex items-center justify-between gap-4 rounded-xl border border-border p-4"><div><p className="text-xs font-semibold">Task reminders</p><p className="mt-1 text-[0.625rem] leading-4 text-muted-foreground">Allow scheduled task reminder behavior when notifications are implemented.</p></div><Switch checked={settings.notifications.taskReminders} onCheckedChange={(taskReminders) => updateSettings({ notifications: { ...settings.notifications, taskReminders } })} aria-label="Task reminders" /></div><div className="flex items-center justify-between gap-4 rounded-xl border border-border p-4"><div><p className="text-xs font-semibold">Daily review reminder</p><p className="mt-1 text-[0.625rem] leading-4 text-muted-foreground">Remember the preference for an end-of-day review prompt.</p></div><Switch checked={settings.notifications.dailyReview} onCheckedChange={(dailyReview) => updateSettings({ notifications: { ...settings.notifications, dailyReview } })} aria-label="Daily review reminder" /></div><p className="flex gap-2 text-[0.625rem] leading-4 text-muted-foreground"><ShieldCheck className="size-3.5 shrink-0" />These switches store preferences only. The application does not request browser notification permission yet.</p></CardContent></Card>
+          <Card>
+            <CardHeader><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Bell className="size-5" /></span><div><CardTitle>Notifications</CardTitle><CardDescription>Schedule local reminders for tasks and planning.</CardDescription></div></div></CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
+                <div><p className="text-xs font-semibold">Browser permission</p><p className="mt-1 text-[0.625rem] text-muted-foreground">{notificationPermission === "granted" ? "Permission granted on this device." : notificationPermission === "denied" ? "Blocked by the browser. Change this site's permissions in browser settings." : notificationPermission === "unsupported" ? "This browser does not support notifications." : "Allow notifications to receive scheduled reminders."}</p></div>
+                <Button size="sm" variant="outline" disabled={notificationPermission === "granted" || notificationPermission === "denied" || notificationPermission === "unsupported"} onClick={() => void enableNotifications()}>{notificationPermission === "granted" ? "Enabled" : "Enable notifications"}</Button>
+              </div>
+              {([
+                ["taskReminders", "Task reminders", "5 minutes before a scheduled task."],
+                ["routineReminders", "Routine reminders", "15 minutes before the first pending task in a daily routine."],
+                ["dailyPlanning", "Daily planning", "A daily prompt to review your priorities."],
+                ["weeklyReview", "Weekly review", "A recurring prompt to review the previous week."],
+              ] as const).map(([key, label, description]) => (
+                <div key={key} className="flex items-center justify-between gap-4 rounded-xl border border-border p-4">
+                  <div><p className="text-xs font-semibold">{label}</p><p className="mt-1 text-[0.625rem] leading-4 text-muted-foreground">{description}</p></div>
+                  <Switch checked={settings.notifications[key]} onCheckedChange={(value: boolean) => updateSettings({ notifications: { ...settings.notifications, [key]: value } })} aria-label={label} />
+                </div>
+              ))}
+              <div className="grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-2">
+                <label className="text-xs font-semibold">Daily planning time<input type="time" value={settings.notifications.dailyPlanningTime} onChange={(event) => updateSettings({ notifications: { ...settings.notifications, dailyPlanningTime: event.target.value } })} className="mt-2 block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-normal" /></label>
+                <label className="text-xs font-semibold">Weekly review time<input type="time" value={settings.notifications.weeklyReviewTime} onChange={(event) => updateSettings({ notifications: { ...settings.notifications, weeklyReviewTime: event.target.value } })} className="mt-2 block w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-normal" /></label>
+                <label className="text-xs font-semibold sm:col-span-2">Weekly review day<Select value={String(settings.notifications.weeklyReviewDay)} onChange={(event) => updateSettings({ notifications: { ...settings.notifications, weeklyReviewDay: Number(event.target.value) } })} className="mt-2"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></Select></label>
+              </div>
+              <p className="flex gap-2 text-[0.625rem] leading-4 text-muted-foreground"><ShieldCheck className="size-3.5 shrink-0" />Reminders are stored and scheduled on this device. They require browser permission and the app to have been opened; browsers may delay timers while the device sleeps.</p>
+            </CardContent>
+          </Card>
 
           <Card id="data"><CardHeader><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-success/10 text-success"><DatabaseBackup className="size-5" /></span><div><CardTitle>Data controls</CardTitle><CardDescription>Open the validated backup and recovery workflows.</CardDescription></div></div></CardHeader><CardContent className="grid gap-2 sm:grid-cols-3"><Button asChild variant="outline"><Link href="/data#export"><Download />Export data</Link></Button><Button asChild variant="outline"><Link href="/data#import"><Import />Import data</Link></Button><Button asChild variant="outline" className="text-destructive hover:text-destructive"><Link href="/data#clear"><Trash2 />Clear data</Link></Button></CardContent></Card>
 

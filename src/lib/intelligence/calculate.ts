@@ -1,6 +1,7 @@
 import { calculateDailyAnalytics } from "@/lib/analytics";
 import { toLocalDateKey } from "@/lib/dates";
 import type { AppData, DailyTaskInstance } from "@/types";
+import { calculateAdaptiveInsights } from "./adaptive";
 
 export type IntelligenceKind =
   | "recorded_fact"
@@ -175,6 +176,7 @@ export function calculateRoutineIntelligence(
   const durationGroups = groupDurationSamples(timed);
   const windows = scheduleWindowSamples(scopedData);
   const workload = workloadSamples(scopedData, now);
+  const adaptive = calculateAdaptiveInsights(scopedData, now);
   const postponements = instances.filter(
     (instance) =>
       instance.scheduledStartOverride !== null &&
@@ -307,9 +309,9 @@ export function calculateRoutineIntelligence(
 
   return {
     facts,
-    metrics,
-    patterns,
-    suggestions,
+    metrics: [...metrics, ...adaptive.metrics],
+    patterns: [...patterns, ...adaptive.patterns],
+    suggestions: [...suggestions, ...adaptive.suggestions],
     readiness: {
       recordedDays: plans.length,
       totalTaskInstances: instances.length,

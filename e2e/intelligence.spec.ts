@@ -29,6 +29,8 @@ test("shows only evidence-supported routine intelligence", async ({ page }, test
   await expect(page.getByText("Statistical pattern", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Suggestion", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("DSA practice: 1h 24m average", { exact: true })).toBeVisible();
+  await expect(page.getByText("DSA practice: 1h 35m suggested block", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Coding practice is frequently left unfinished/)).toBeVisible();
   await expect(page.getByText(/DSA practice consistently runs longer/)).toBeVisible();
   await expect(page.getByText(/Tasks planned for 16:00–18:00 are often postponed/)).toBeVisible();
   await expect(page.getByText(/Lighter days have higher completion/)).toBeVisible();

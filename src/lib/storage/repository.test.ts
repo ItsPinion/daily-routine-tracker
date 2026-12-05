@@ -105,7 +105,7 @@ describe("DataRepository", () => {
 
     expect(state.status).toBe("ready");
     expect(state.origin).toBe("migrated");
-    expect(state.data?.schemaVersion).toBe(8);
+    expect(state.data?.schemaVersion).toBe(9);
     expect(state.recoveryKey).toContain("routine-tracker:recovery:migration:");
     expect(adapter.getItem(state.recoveryKey!)).toBe(JSON.stringify(legacy));
   });

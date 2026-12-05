@@ -22,7 +22,12 @@ describe("settings actions", () => {
       timeFormat: "24h",
       notifications: {
         taskReminders: true,
-        dailyReview: false,
+        routineReminders: false,
+        dailyPlanning: false,
+        weeklyReview: false,
+        dailyPlanningTime: "08:00",
+        weeklyReviewDay: 0,
+        weeklyReviewTime: "18:00",
       },
     });
     expect(appDataSchema.safeParse(data).success).toBe(true);

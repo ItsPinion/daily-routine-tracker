@@ -21,7 +21,7 @@ describe("published import examples", () => {
     const validated = repository.validateImport(readFileSync(path, "utf8"));
 
     expect(statSync(path).size).toBeGreaterThan(500_000);
-    expect(validated.data.schemaVersion).toBe(8);
+    expect(validated.data.schemaVersion).toBe(9);
     expect(validated.data.dailyPlans).toHaveLength(60);
     expect(validated.data.dailyTaskInstances).toHaveLength(420);
     expect(validated.data.dailyLogs).toHaveLength(60);

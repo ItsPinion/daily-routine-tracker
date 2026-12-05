@@ -510,7 +510,12 @@ export const goalSchema: z.ZodType<Goal> = z
 export const notificationPreferencesSchema: z.ZodType<NotificationPreferences> = z
   .object({
     taskReminders: z.boolean(),
-    dailyReview: z.boolean(),
+    routineReminders: z.boolean(),
+    dailyPlanning: z.boolean(),
+    weeklyReview: z.boolean(),
+    dailyPlanningTime: timeSchema,
+    weeklyReviewDay: dayOfWeekSchema,
+    weeklyReviewTime: timeSchema,
   })
   .strict();
 

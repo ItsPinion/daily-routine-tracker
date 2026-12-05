@@ -117,6 +117,9 @@ describe("routine intelligence", () => {
     expect(
       intelligence.suggestions.some((item) => item.id === "workload-suggestion"),
     ).toBe(true);
+    expect(intelligence.patterns.some((item) => item.id.startsWith("missed-task-pattern-"))).toBe(true);
+    expect(intelligence.metrics.some((item) => item.id.startsWith("duration-recommendation-metric-"))).toBe(true);
+    expect(intelligence.suggestions.some((item) => item.id.startsWith("duration-recommendation-"))).toBe(true);
     expect(intelligence.readiness.recordedDays).toBe(10);
     expect(intelligence.readiness.lighterDaySample).toBe(5);
     expect(intelligence.readiness.fullerDaySample).toBe(5);
@@ -159,5 +162,31 @@ describe("routine intelligence", () => {
     expect(
       intelligence.patterns.some((item) => item.id.includes("duration-pattern")),
     ).toBe(false);
+  });
+
+  it("detects recurring weekday productivity only after repeated plan days", () => {
+    const data = createDemoData(new Date("2026-08-01T08:00:00"));
+    const createId = ids();
+
+    for (let offset = 0; offset < 21; offset += 1) {
+      const date = new Date(2026, 7, 3 + offset, 12);
+      const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      const now = new Date(`${dateKey}T22:00:00`);
+      materializeDailyPlanInData(data, dateKey, { now, createId });
+      if (date.getDay() === 1) {
+        const plan = data.dailyPlans.find((candidate) => candidate.date === dateKey)!;
+        for (const id of plan.taskInstanceIds) {
+          completeDailyTaskInData(data, id, { now, createId });
+        }
+      }
+    }
+
+    const intelligence = calculateRoutineIntelligence(
+      data,
+      new Date("2026-08-24T12:00:00"),
+    );
+
+    expect(intelligence.patterns.some((item) => item.id === "weekday-productivity-pattern")).toBe(true);
+    expect(intelligence.suggestions.some((item) => item.id === "weekday-schedule-suggestion")).toBe(true);
   });
 });
