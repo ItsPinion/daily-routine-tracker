@@ -5,17 +5,20 @@ import { useAppData } from "@/hooks/use-app-data";
 import { createBrowserNotificationEnvironment } from "@/lib/notifications/browser";
 import { deliverScheduledNotification } from "@/lib/notifications/delivery";
 import { buildNotificationSchedule, DELIVERED_KEY } from "@/lib/notifications/schedule";
+import { BrowserStorageAdapter } from "@/lib/storage/adapter";
+
+const notificationStorage = new BrowserStorageAdapter();
 
 function readDelivered() {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(DELIVERED_KEY) ?? "[]");
+    const value: unknown = JSON.parse(notificationStorage.getItem(DELIVERED_KEY) ?? "[]");
     return new Set<string>(Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []);
   } catch { return new Set<string>(); }
 }
 function rememberDelivered(id: string) {
   const delivered = readDelivered();
   delivered.add(id);
-  localStorage.setItem(DELIVERED_KEY, JSON.stringify([...delivered].slice(-500)));
+  notificationStorage.setItem(DELIVERED_KEY, JSON.stringify([...delivered].slice(-500)));
 }
 
 /** Local scheduling runs while the app is open; focus/visibility reconciliation catches up after suspension. */

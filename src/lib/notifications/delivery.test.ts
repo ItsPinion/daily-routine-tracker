@@ -30,6 +30,22 @@ describe("scheduled notification delivery", () => {
     expect(h.show).toHaveBeenCalledTimes(1);
   });
 
+  it("suppresses a simultaneous attempt while the first display is in flight", async () => {
+    const h = harness();
+    let finishDisplay!: () => void;
+    h.show.mockImplementationOnce(() => new Promise<void>((resolve) => { finishDisplay = resolve; }));
+
+    const firstAttempt = deliverScheduledNotification(item, h.environment, h.store);
+    await Promise.resolve();
+    await expect(deliverScheduledNotification(item, h.environment, h.store)).resolves.toBe("already-delivered");
+    expect(h.show).toHaveBeenCalledTimes(1);
+    expect(h.delivered.has(item.id)).toBe(false);
+
+    finishDisplay();
+    await expect(firstAttempt).resolves.toBe("delivered");
+    expect(h.delivered.has(item.id)).toBe(true);
+  });
+
   it("does not mark failed delivery as delivered so it can retry", async () => {
     const h = harness();
     h.show.mockRejectedValueOnce(new Error("display failed"));
