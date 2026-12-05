@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 9,
+  "meta": {
+    "createdAt": "2026-12-05T07:30:37.896Z",
+    "updatedAt": "2026-12-05T07:30:37.896Z",
+    "lastExportedAt": null
+  },
+  "routines": [
+    {
+      "id": "demo_college_day",
+      "name": "College day",
+      "description": "A balanced weekday for classes, focused study, and an intentional shutdown.",
+      "dayType": "any",
+      "customDays": [],
+      "isActive": true,
+      "color": "#5050c5",
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    }
+  ],
+  "routineTasks": [
+    {
+      "id": "demo_task_wake",
+      "title": "Wake up & reset",
+      "category": "Wellbeing",
+      "priority": "medium",
+      "type": "time_block",
+      "scheduledStart": "07:00",
+      "scheduledEnd": "07:20",
+      "estimatedDuration": 20,
+      "projectId": null,
+      "goalId": null,
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 0,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_breakfast",
+      "title": "Breakfast",
+      "category": "Wellbeing",
+      "priority": "medium",
+      "type": "time_block",
+      "scheduledStart": "07:30",
+      "scheduledEnd": "08:00",
+      "estimatedDuration": 30,
+      "projectId": null,
+      "goalId": null,
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 1,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_college",
+      "title": "College",
+      "category": "Study",
+      "priority": "high",
+      "type": "time_block",
+      "scheduledStart": "08:30",
+      "scheduledEnd": "14:00",
+      "estimatedDuration": 330,
+      "projectId": null,
+      "goalId": null,
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 2,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_coding",
+      "title": "Coding practice",
+      "category": "Coding",
+      "priority": "high",
+      "type": "duration",
+      "scheduledStart": "17:00",
+      "scheduledEnd": "18:15",
+      "estimatedDuration": 75,
+      "projectId": null,
+      "goalId": "demo_goal_deep_work",
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 3,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_dsa",
+      "title": "DSA practice",
+      "category": "Study",
+      "priority": "high",
+      "type": "quantity",
+      "scheduledStart": "19:00",
+      "scheduledEnd": "20:00",
+      "estimatedDuration": 60,
+      "projectId": null,
+      "goalId": "demo_goal_deep_work",
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": 10,
+      "targetUnit": "problems",
+      "order": 4,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_project",
+      "title": "Portfolio project",
+      "category": "Projects",
+      "priority": "critical",
+      "type": "duration",
+      "scheduledStart": "21:00",
+      "scheduledEnd": "22:15",
+      "estimatedDuration": 75,
+      "projectId": "demo_project_portfolio",
+      "goalId": "demo_goal_deep_work",
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 5,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    },
+    {
+      "id": "demo_task_review",
+      "title": "Daily review",
+      "category": "Planning",
+      "priority": "medium",
+      "type": "checklist",
+      "scheduledStart": "22:30",
+      "scheduledEnd": "22:45",
+      "estimatedDuration": 15,
+      "projectId": null,
+      "goalId": null,
+      "routineId": "demo_college_day",
+      "description": "",
+      "targetValue": null,
+      "targetUnit": null,
+      "order": 6,
+      "isRecurring": true,
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "startDate": "2026-12-05",
+        "endDate": null
+      },
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    }
+  ],
+  "routineVersions": [],
+  "dailyPlans": [],
+  "dailyTaskInstances": [],
+  "dailyLogs": [],
+  "focusTimer": null,
+  "projects": [
+    {
+      "id": "demo_project_portfolio",
+      "name": "Portfolio refresh",
+      "description": "A focused portfolio redesign project.",
+      "category": "Projects",
+      "status": "active",
+      "progressMode": "manual",
+      "manualProgress": 41,
+      "progress": 41,
+      "color": "#d97757",
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    }
+  ],
+  "goals": [
+    {
+      "id": "demo_goal_deep_work",
+      "title": "Build a deep-work habit",
+      "description": "Accumulate deliberate, distraction-free work.",
+      "targetValue": 30,
+      "currentValue": 8.5,
+      "manualValue": 8.5,
+      "progressMode": "manual",
+      "unit": "hours",
+      "deadline": null,
+      "status": "in_progress",
+      "projectId": null,
+      "createdAt": "2026-12-05T07:30:37.896Z",
+      "updatedAt": "2026-12-05T07:30:37.896Z"
+    }
+  ],
+  "settings": {
+    "theme": "system",
+    "defaultRoutineId": "demo_college_day",
+    "weekStartsOn": 1,
+    "timeFormat": "12h",
+    "notifications": {
+      "taskReminders": false,
+      "routineReminders": false,
+      "dailyPlanning": false,
+      "weeklyReview": false,
+      "dailyPlanningTime": "08:00",
+      "weeklyReviewDay": 0,
+      "weeklyReviewTime": "18:00"
+    }
+  }
+}

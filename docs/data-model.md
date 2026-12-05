@@ -120,7 +120,7 @@ Archiving is preferred. A hard-delete transaction must unlink affected live temp
 
 ## Schema migration
 
-The current migration chain upgrades v1 → v2 → v3:
+The current migration chain upgrades schema v0 (unversioned legacy data) through schema v9:
 
 - v2 adds immutable routine/project/goal labels to task snapshots
 - v2 records the source task revision, original order, quantity, and reschedule source
@@ -133,5 +133,6 @@ The current migration chain upgrades v1 → v2 → v3:
 - v6 adds explicit manual/task-completion project progress modes without inventing old progress
 - v7 adds a persistent global focus timer and adopts the most recent legacy in-progress task
 - v8 adds routine version snapshots and nullable daily-plan attribution without inventing historical versions
+- v9 replaces the legacy daily-review notification flag with independently configurable task, routine, daily-planning, and weekly-review reminders, including local schedule times and a weekly-review day
 
-Before persisting a migrated document, the repository saves the original JSON under a timestamped `routine-tracker:recovery:migration:*` key. The migrated document must pass the complete v2 validator before it is written.
+Before persisting a migrated document, the repository saves the original JSON under a timestamped `routine-tracker:recovery:migration:*` key. The migrated document must pass the current `AppData` schema and relationship validation before it is written.

@@ -168,20 +168,31 @@ self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
 
+function notificationTarget(data) {
+  const url = data && typeof data.url === "string" ? data.url : "/";
+  return url.startsWith("/") && !url.startsWith("//") && !url.includes(String.fromCharCode(92)) ? url : "/";
+}
+
+async function handleNotificationClick(data, close, clients) {
+  close();
+  const target = notificationTarget(data);
+  const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+  const client = windows.find((candidate) => "focus" in candidate);
+  if (client) {
+    await client.focus();
+    if ("navigate" in client) await client.navigate(target);
+    return "focused";
+  }
+  if (clients.openWindow) await clients.openWindow(target);
+  return "opened";
+}
+
 self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const target = event.notification.data?.url || "/";
-  event.waitUntil((async () => {
-    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const client of windows) {
-      if ("focus" in client) {
-        await client.focus();
-        if ("navigate" in client) await client.navigate(target);
-        return;
-      }
-    }
-    if (self.clients.openWindow) await self.clients.openWindow(target);
-  })());
+  event.waitUntil(handleNotificationClick(
+    event.notification.data,
+    () => event.notification.close(),
+    self.clients,
+  ));
 });
 `;
 

@@ -1,30 +1,19 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { expect, test as base } from "@playwright/test";
 
 export { expect };
 export type { Page } from "@playwright/test";
 
-// The demo College day is a weekday routine. Keep the real clock (and SSR date)
-// intact, but treat today's recurrence weekday as Thursday for browser workflows.
+const demoSeed = JSON.parse(readFileSync(resolve(process.cwd(), "e2e/fixtures/demo-data.json"), "utf8"));
+
+// Seed a disposable demo fixture with unrestricted recurrence. Date stays native; all
+// weekday-specific recurrence behavior remains covered by explicit unit tests.
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.addInitScript(() => {
-      const actualGetUTCDay = Date.prototype.getUTCDay;
-      const now = new Date();
-      const todayKey = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0"),
-      ].join("-");
-
-      Date.prototype.getUTCDay = function () {
-        const key = [
-          this.getUTCFullYear(),
-          String(this.getUTCMonth() + 1).padStart(2, "0"),
-          String(this.getUTCDate()).padStart(2, "0"),
-        ].join("-");
-        return key === todayKey ? 4 : actualGetUTCDay.call(this);
-      };
-    });
+    await page.addInitScript((seed) => {
+      (window as Window & { __DAILY_OS_TEST_SEED__?: unknown }).__DAILY_OS_TEST_SEED__ = seed;
+    }, demoSeed);
     // Playwright fixture lifecycle callback; this is not a React Hook.
     // eslint-disable-next-line react-hooks/rules-of-hooks
     await use(page);

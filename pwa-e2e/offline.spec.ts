@@ -64,6 +64,33 @@ test("installs the application shell and supports clean offline startup and navi
   expect(pwa.manifest.start_url).toBe("/");
   expect(pwa.manifest.icons).toHaveLength(3);
 
+  const clickResult = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    const worker = registration.active;
+    if (!worker) throw new Error("No active service worker");
+    const source = await fetch("/sw.js").then((response) => response.text());
+    const start = source.indexOf("function notificationTarget(");
+    const end = source.indexOf("self.addEventListener(\"notificationclick\"", start);
+    if (start < 0 || end < 0) throw new Error("Notification click handler not found in service worker");
+    const handlerSource = source.slice(start, end);
+    const handler = new Function(`${handlerSource}; return handleNotificationClick;`)() as (
+      data: unknown,
+      close: () => void,
+      clients: { matchAll: () => Promise<Array<{ focus: () => Promise<void>; navigate: (url: string) => Promise<void> }>>; openWindow: (url: string) => Promise<void> },
+    ) => Promise<string>;
+    const close = () => { closed = true; };
+    let closed = false;
+    const focus = async () => undefined;
+    const navigate = async (url: string) => { navigatedTo = url; };
+    let navigatedTo = "";
+    const result = await handler({ url: "/weekly-review" }, close, {
+      matchAll: async () => [{ focus, navigate }],
+      openWindow: async () => undefined,
+    });
+    return { result, closed, navigatedTo };
+  });
+  expect(clickResult).toEqual({ result: "focused", closed: true, navigatedTo: "/weekly-review" });
+
   await page.evaluate(() => {
     (window as Window & { __dailyOsShellMarker?: string }).__dailyOsShellMarker = "preserved";
   });

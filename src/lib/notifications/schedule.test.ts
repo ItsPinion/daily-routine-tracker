@@ -66,6 +66,17 @@ describe("notification schedule", () => {
     expect(schedule.map((item) => item.at)).toEqual([...schedule.map((item) => item.at)].sort((a, b) => a - b));
   });
 
+  it("schedules weekly review only on the configured weekday", () => {
+    const data = createDemoData(now);
+    data.settings.notifications.weeklyReview = true;
+    data.settings.notifications.weeklyReviewDay = 1;
+    data.settings.notifications.weeklyReviewTime = "18:00";
+    const schedule = buildNotificationSchedule(data, now);
+    const reviews = schedule.filter((item) => item.id.startsWith("weekly-review:"));
+    expect(reviews.length).toBeGreaterThan(0);
+    expect(reviews.every((item) => new Date(item.at).getDay() === 1)).toBe(true);
+  });
+
   it("does not schedule reminders outside the 14-day horizon or in the past", () => {
     const data = createDemoData(now);
     data.settings.notifications.dailyPlanning = true;

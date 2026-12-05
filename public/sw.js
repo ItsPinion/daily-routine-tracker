@@ -1,12 +1,12 @@
 /* Generated after build. Do not edit manually. */
 const CACHE_PREFIX = "daily-os-shell-";
-const CACHE_NAME = CACHE_PREFIX + "e686cf2bee43";
+const CACHE_NAME = CACHE_PREFIX + "c4fc579427f2";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   "/",
-  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_buildManifest.js",
-  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_clientMiddlewareManifest.js",
-  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_ssgManifest.js",
+  "/_next/static/5eSi-iQSqfE4lrKtakbop/_buildManifest.js",
+  "/_next/static/5eSi-iQSqfE4lrKtakbop/_clientMiddlewareManifest.js",
+  "/_next/static/5eSi-iQSqfE4lrKtakbop/_ssgManifest.js",
   "/_next/static/chunks/03op7n4k93s17.css",
   "/_next/static/chunks/05e7amji--_5a.js",
   "/_next/static/chunks/0cz1d0mv5g_q7.js",
@@ -14,19 +14,19 @@ const PRECACHE_URLS = [
   "/_next/static/chunks/0g8duur3l8bi5.js",
   "/_next/static/chunks/0i54abk9w7e7z.js",
   "/_next/static/chunks/0i_ujapqvd96q.js",
+  "/_next/static/chunks/0xq9i3aj5y4lr.js",
   "/_next/static/chunks/0yojtalkcl2j4.js",
   "/_next/static/chunks/0z4a7zmbmy97r.js",
+  "/_next/static/chunks/1ciu_ro0r9sk6.js",
   "/_next/static/chunks/1g3wm5of6zard.js",
   "/_next/static/chunks/1p6s-tm_lufv4.js",
   "/_next/static/chunks/1sc5r_mu_e6kt.js",
   "/_next/static/chunks/1vod3h5unwdvx.js",
   "/_next/static/chunks/1xhch5oqaxv04.js",
   "/_next/static/chunks/228zj287cfotq.js",
-  "/_next/static/chunks/24ei_wgziz4uk.js",
   "/_next/static/chunks/26evtfu8v1tn6.js",
   "/_next/static/chunks/2fm_dw43ders-.js",
   "/_next/static/chunks/2i51e627rllld.js",
-  "/_next/static/chunks/2xr-celr0mttp.js",
   "/_next/static/chunks/3byuobrkyz9bj.js",
   "/_next/static/chunks/3fntmmi971322.js",
   "/_next/static/chunks/3le81yv4yinhb.js",
@@ -164,18 +164,29 @@ self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });
 
+function notificationTarget(data) {
+  const url = data && typeof data.url === "string" ? data.url : "/";
+  return url.startsWith("/") && !url.startsWith("//") && !url.includes(String.fromCharCode(92)) ? url : "/";
+}
+
+async function handleNotificationClick(data, close, clients) {
+  close();
+  const target = notificationTarget(data);
+  const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+  const client = windows.find((candidate) => "focus" in candidate);
+  if (client) {
+    await client.focus();
+    if ("navigate" in client) await client.navigate(target);
+    return "focused";
+  }
+  if (clients.openWindow) await clients.openWindow(target);
+  return "opened";
+}
+
 self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const target = event.notification.data?.url || "/";
-  event.waitUntil((async () => {
-    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const client of windows) {
-      if ("focus" in client) {
-        await client.focus();
-        if ("navigate" in client) await client.navigate(target);
-        return;
-      }
-    }
-    if (self.clients.openWindow) await self.clients.openWindow(target);
-  })());
+  event.waitUntil(handleNotificationClick(
+    event.notification.data,
+    () => event.notification.close(),
+    self.clients,
+  ));
 });

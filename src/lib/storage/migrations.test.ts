@@ -233,6 +233,29 @@ describe("storage migrations", () => {
     expect(parsed.dailyPlans[0].routineVersionName).toBeNull();
   });
 
+  it("migrates v8 notification preferences into the independently configurable v9 model", () => {
+    const current = createDemoData(now);
+    const legacy = structuredClone(current) as unknown as {
+      schemaVersion: number;
+      settings: { notifications: Record<string, unknown> };
+    };
+    legacy.schemaVersion = 8;
+    legacy.settings.notifications = { dailyReview: true, taskReminders: true };
+
+    const parsed = appDataSchema.parse(migrateToCurrent(legacy, now).candidate);
+
+    expect(parsed.schemaVersion).toBe(9);
+    expect(parsed.settings.notifications).toEqual({
+      taskReminders: true,
+      routineReminders: false,
+      dailyPlanning: true,
+      weeklyReview: false,
+      dailyPlanningTime: "08:00",
+      weeklyReviewDay: 0,
+      weeklyReviewTime: "18:00",
+    });
+  });
+
   it("refuses data created by a newer unsupported application schema", () => {
     expect(() => migrateToCurrent({ schemaVersion: 999 }, now)).toThrow(
       UnsupportedSchemaVersionError,

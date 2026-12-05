@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { useAppData } from "@/hooks/use-app-data";
+import { createBrowserNotificationEnvironment } from "@/lib/notifications/browser";
+import { deliverScheduledNotification } from "@/lib/notifications/delivery";
+import { buildNotificationSchedule, DELIVERED_KEY } from "@/lib/notifications/schedule";
 
-import { buildNotificationSchedule, DELIVERED_KEY, type ScheduledNotification } from "@/lib/notifications/schedule";
 function readDelivered() {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(DELIVERED_KEY) ?? "[]");
@@ -14,20 +16,6 @@ function rememberDelivered(id: string) {
   const delivered = readDelivered();
   delivered.add(id);
   localStorage.setItem(DELIVERED_KEY, JSON.stringify([...delivered].slice(-500)));
-}
-async function deliver(item: ScheduledNotification) {
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
-  const options: NotificationOptions = {
-    body: item.body, tag: item.tag, data: { url: item.url },
-    icon: "/icons/icon-192.png", badge: "/icons/icon-192.png",
-  };
-  try {
-    const registration = "serviceWorker" in navigator
-      ? await navigator.serviceWorker.getRegistration() : undefined;
-    if (registration?.showNotification) await registration.showNotification(item.title, options);
-    else new Notification(item.title, options);
-    rememberDelivered(item.id);
-  } catch (error) { console.error("Unable to display scheduled notification", error); }
 }
 
 /** Local scheduling runs while the app is open; focus/visibility reconciliation catches up after suspension. */
@@ -41,16 +29,18 @@ export function NotificationScheduler() {
     };
     const reconcile = () => {
       clearTimers();
-      if (status !== "ready" || !data || !("Notification" in window) || Notification.permission !== "granted") return;
+      const environment = createBrowserNotificationEnvironment();
+      if (status !== "ready" || !data || environment.permission !== "granted") return;
       const delivered = readDelivered();
       const now = Date.now();
+      const store = { has: (id: string) => delivered.has(id), remember: (id: string) => { rememberDelivered(id); delivered.add(id); } };
       for (const item of buildNotificationSchedule(data, new Date())) {
         if (delivered.has(item.id)) continue;
         const delay = item.at - now;
-        if (delay <= 0) { void deliver(item); continue; }
+        if (delay <= 0) { void deliverScheduledNotification(item, environment, store); continue; }
         const timer = window.setTimeout(() => {
           timers.current.delete(timer);
-          void deliver(item);
+          void deliverScheduledNotification(item, environment, store);
         }, Math.min(delay, 2_147_000_000));
         timers.current.add(timer);
       }

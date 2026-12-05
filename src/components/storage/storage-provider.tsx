@@ -39,7 +39,12 @@ export function StorageProvider({ children }: { children: React.ReactNode }) {
     };
 
     const unsubscribe = browserDataRepository.subscribe(syncState);
-    const seedFactory = process.env.NODE_ENV === "development" ? createDemoData : undefined;
+    const testSeed = typeof window !== "undefined"
+      ? (window as Window & { __DAILY_OS_TEST_SEED__?: AppData }).__DAILY_OS_TEST_SEED__
+      : undefined;
+    const seedFactory = testSeed
+      ? () => structuredClone(testSeed)
+      : process.env.NODE_ENV === "development" ? createDemoData : undefined;
     syncState(browserDataRepository.initialize(seedFactory));
 
     return unsubscribe;

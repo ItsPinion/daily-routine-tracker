@@ -1,12 +1,14 @@
-# Daily OS — Phase 0–18 verification report
+# Daily OS — Historical Phase 0–18 verification report
 
-**Verified:** 2026-08-27  
-**Release:** Daily OS 0.18.0  
-**Storage schema:** v8
+> Historical record only. This report documents the verification performed on August 27, 2026; it is not the current release verification and must not be used to certify the current source tree.
+
+**Verified:** 2026-08-27
+**Release at verification:** Daily OS 0.18.0
+**Storage schema at verification:** v8
 
 ## Overall result
 
-All automated release gates pass after testing the complete Phase 0–18 application.
+The automated release gates listed below passed for the Phase 0–18 source tree as it existed on August 27, 2026. Those results are historical and do not certify later changes or the current schema-v9 source tree.
 
 - Runtime architecture constraints: passed
 - Production dependency audit: 0 vulnerabilities
@@ -59,7 +61,7 @@ The verification commands confirmed:
 - The only external URL found anywhere under tested source was the JSON Schema draft identifier in a test assertion; it is metadata and is not requested at runtime.
 - Production route monitoring observed no request to a host other than the local application host.
 - The single application namespace remains `routine-tracker:data`.
-- Production initialized and retained a valid schema-v8 document on both desktop and mobile browser profiles.
+- Production initialized and retained a valid schema-v8 document on both desktop and mobile browser profiles at the time of this historical verification.
 
 ## Commands executed
 

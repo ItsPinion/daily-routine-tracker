@@ -342,7 +342,7 @@ npm run build
 npm run test:pwa
 ```
 
-The latest detailed verification record is available in [`docs/phase-0-18-verification.md`](docs/phase-0-18-verification.md).
+The current release-gate record is available in [`docs/release-verification.md`](docs/release-verification.md). The [Phase 0–18 report](docs/phase-0-18-verification.md) is retained as a historical August 27, 2026 record and does not describe the current schema-v9 release.
 
 ## Available scripts
 
@@ -377,7 +377,8 @@ The latest detailed verification record is available in [`docs/phase-0-18-verifi
 | [`settings.md`](docs/settings.md) | Local preferences and display behavior |
 | [`offline-pwa.md`](docs/offline-pwa.md) | Manifest, caching, connectivity, and preload architecture |
 | [`final-polish.md`](docs/final-polish.md) | Accessibility and responsive interaction behavior |
-| [`phase-0-18-verification.md`](docs/phase-0-18-verification.md) | Full release verification record |
+| [`release-verification.md`](docs/release-verification.md) | Current release-gate results and known verification limitations |
+| [`phase-0-18-verification.md`](docs/phase-0-18-verification.md) | Historical August 27, 2026 Phase 0–18 verification (schema v8) |
 | [`release-history.md`](docs/release-history.md) | Detailed implementation milestones |
 
 ## Known limitations
