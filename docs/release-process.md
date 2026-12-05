@@ -15,7 +15,7 @@ Do not increment the storage schema merely because the application release chang
 
 1. Start from a clean `main` branch.
 2. Review [release-readiness-audit.md](release-readiness-audit.md) and resolve every launch blocker.
-3. Confirm the source license and credits. Do not create a LICENSE file until the owner has selected the reuse and redistribution terms.
+3. Confirm the source license and credits. Daily OS currently uses GNU AGPL-3.0-or-later; preserve the license notice and verify third-party dependency and asset licenses before release.
 4. Update `package.json`, `package-lock.json`, `src/lib/app-info.ts`, About/Settings metadata, README, and changelog consistently.
 5. Verify PWA manifest, icons, theme colors, install instructions, service-worker update behavior, and offline fallback.
 6. Confirm export/import and recovery behavior on a clean browser profile.

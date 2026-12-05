@@ -29,7 +29,7 @@ The E2E skips are opposite-project exclusions: desktop-only tests are not repeat
 - Added About, Privacy, and Help routes, and included them in route preloading and PWA precaching.
 - Added a first-run Today state that explains creating a routine, scheduling it, and executing the daily plan.
 - Added a public user guide and privacy/data-ownership documentation.
-- Added repository contribution, security-reporting, and community-conduct policies. A source license remains intentionally unselected.
+- Added repository contribution, security-reporting, and community-conduct policies. The project license is GNU AGPL-3.0-or-later; review covered-work and network-source obligations before publishing.
 - Added CHANGELOG.md, a release-readiness audit, and a release/tag/deployment/rollback runbook.
 - Updated README with the live product URL, installation guidance, documentation links, and actual application screenshots.
 - Replaced the Settings roadmap phase label with application release status and visible product/support links.

@@ -11,7 +11,7 @@ This document records the baseline before product-facing 1.0.0 work. It delibera
 
 Daily OS already has a substantial local-first product foundation: twelve application workspaces, validated browser persistence, schema migrations, import/export and recovery workflows, a generated service worker, a web app manifest, desktop/mobile browser tests, and a GitHub Actions release gate.
 
-The repository is not yet ready to call 1.0.0. The largest gaps are release metadata consistency, first-run guidance, in-app About/Privacy/Help surfaces, public contribution/security/community policy, a deliberate source license, and a documented tagged-release/rollback process.
+At the time of the initial audit, the repository was not ready to call 1.0.0. The largest gaps included release metadata consistency, first-run guidance, in-app About/Privacy/Help surfaces, public contribution/security/community policy, a deliberate source license, and a documented tagged-release/rollback process.
 
 ## Verified baseline
 
@@ -30,7 +30,7 @@ The repository is not yet ready to call 1.0.0. The largest gaps are release meta
 | Help | Detailed technical docs and README troubleshooting exist; no task-oriented user guide/help route | User guide required |
 | About | No About route or product credits surface | Required |
 | Feedback | Public GitHub repository can accept Issues; no visible in-app feedback link | Add link |
-| Repository policy | No LICENSE, CONTRIBUTING, SECURITY, or CODE_OF_CONDUCT file | Decision/work required |
+| Repository policy | LICENSE, CONTRIBUTING, SECURITY, and CODE_OF_CONDUCT are present after this preparation | Verified locally |
 | CI | GitHub Actions CI run #1 for `ee6d908` completed successfully; all six gates passed | Verified |
 | Production hosting | Vercel project is Git-linked; latest production deployment for `ee6d908` is READY | Existing deployment |
 | Production URL | `https://itspinions-daily-routine-tracker.vercel.app`; Vercel reports domain verified; direct HTTPS request returned HTTP 200 | Smoke-tested |
@@ -67,7 +67,7 @@ The PWA manifest has no standard application-version field. Keep the manifest fo
 - Improve README positioning, installation, screenshots, release identity, and links to user-facing docs.
 - Add CHANGELOG.md and a repeatable release checklist/runbook.
 - Add CONTRIBUTING.md, SECURITY.md, and CODE_OF_CONDUCT.md with practical, maintainable policies.
-- Add LICENSE only after the owner chooses a license. No license is inferred by this audit.
+- Add the owner-selected GNU AGPL-3.0-or-later license and explain its copyleft/network-source obligations.
 - Retain the existing CI gates: typecheck, lint, unit tests, E2E, production build, and PWA tests.
 - Tag `v1.0.0` only after the release commit is verified; publish the GitHub Release from that tag.
 - Deploy the tagged commit to Vercel production, smoke-test the public URL and PWA resources, and keep the previous READY deployment as the rollback target.
@@ -80,7 +80,7 @@ If a release causes a critical regression, redeploy/promote the previously verif
 
 ## Explicit decisions still required
 
-- **Source license:** choose the reuse and redistribution terms before adding a LICENSE file. Until then, leave the repository without a license rather than silently choosing MIT.
+- **Source license:** GNU AGPL-3.0-or-later selected and added in LICENSE; commercial use is permitted, subject to AGPL copyleft conditions.
 - **Credits:** confirm the display name(s) to credit on the About page if “ItsPinion” is not the intended credit.
 - **Custom domain:** optional; the current verified Vercel URL is already stable and HTTPS-enabled.
 
@@ -107,7 +107,7 @@ The following audit findings have now been addressed in the local working tree:
 
 ### Remaining launch gates
 
-- Choose and add a source license. No license has been inferred or added.
+- Source license selected and added: GNU AGPL-3.0-or-later (LICENSE).
 - Confirm the displayed credit if “ItsPinion” is not the desired credit.
 - Complete final product review, then bump app/package metadata to `1.0.0` and release status to `Stable`.
 - Commit and push the verified release candidate; run and confirm hosted GitHub Actions for that exact commit.
@@ -116,3 +116,7 @@ The following audit findings have now been addressed in the local working tree:
 - Retain the preceding READY deployment as the rollback target.
 
 The current production site still serves the prior deployed commit. All product changes described in this update remain local until explicitly published.
+
+### License decision — 2026-12-05
+
+The repository now includes the unmodified GNU AGPL version 3 license text. The project is licensed under AGPL-3.0-or-later. This permits commercial use but requires covered modified/derivative works to remain under AGPL when conveyed; modified versions that users interact with over a network must offer those users the corresponding source. This does not automatically cover independently written products that merely interoperate with or take inspiration from Daily OS.

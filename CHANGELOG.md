@@ -6,6 +6,9 @@ This project follows Semantic Versioning. Application releases are independent o
 
 ## [Unreleased]
 
+### Licensing
+- Added GNU AGPL-3.0-or-later. Commercial use is allowed; covered modifications and derivative works remain under AGPL terms, including source availability for modified network services.
+
 ### Added
 - In-app About, Privacy, and Help pages.
 - First-run guidance for creating and scheduling the first routine.

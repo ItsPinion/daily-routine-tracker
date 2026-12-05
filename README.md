@@ -423,7 +423,7 @@ The current release-gate record is available in [`docs/release-verification.md`]
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](CHANGELOG.md)
 
-**License:** No source license has been selected or added. Public repository visibility does not grant explicit permission to reuse, modify, or redistribute the code. A license will be added only after the project owner chooses the intended terms.
+**License:** [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). Commercial use is permitted, but distributed modified or derivative works covered by the license must be released under the same license, and modified network-hosted versions must offer users access to the corresponding source. See the [official license text](https://www.gnu.org/licenses/agpl-3.0.en.html). This applies to covered works incorporating this code; it does not automatically relicense independent software merely because it interoperates with Daily OS or is inspired by it.
 
 ## Known limitations
 
