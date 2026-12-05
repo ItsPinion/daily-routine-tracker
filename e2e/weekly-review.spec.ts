@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { createWeeklyHistory } from "./fixtures/weekly-history";
 
 function captureErrors(page: Page) {

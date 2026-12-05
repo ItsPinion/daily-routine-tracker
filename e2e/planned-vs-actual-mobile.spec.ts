@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { createPlannedActualHistory } from "./fixtures/planned-actual-history";
 
 test("planned-versus-actual analysis remains readable on mobile", async ({ page }, testInfo) => {

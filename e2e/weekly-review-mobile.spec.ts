@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { createWeeklyHistory } from "./fixtures/weekly-history";
 
 test("weekly review remains readable and navigable on mobile", async ({ page }, testInfo) => {

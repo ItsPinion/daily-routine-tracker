@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -35,7 +35,7 @@ test("exports, stages, merges, replaces, and explicitly clears local data", asyn
   const backupText = await readFile(downloadPath!, "utf8");
   const backup = JSON.parse(backupText);
   expect(backup.application).toBe("daily-routine-tracker");
-  expect(backup.data.schemaVersion).toBe(8);
+  expect(backup.data.schemaVersion).toBe(9);
   expect(backup.data.routines).toHaveLength(1);
   await expect(page.getByText("Backup ready", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Download again" })).toHaveAttribute("download", download.suggestedFilename());

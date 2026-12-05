@@ -87,7 +87,7 @@ Many routine applications either store only a mutable checklist or require an ac
 
 - Choose light, dark, or system-following appearance.
 - Select 12-hour or 24-hour time display.
-- Store local reminder preferences without requesting premature browser permissions.
+- Configure task, routine, daily-planning, and weekly-review notifications with local delivery and explicit browser permission.
 - Navigate on mobile with a floating curved camera-style dock.
 - Swipe the dock horizontally; when an icon snaps into the center, its page opens automatically.
 - Use client-side desktop navigation after startup, without remounting the application or preload screen.
@@ -199,7 +199,7 @@ Install prompts are controlled by the browser and may be suppressed inside embed
 | Item | Value |
 | --- | --- |
 | Primary storage key | `routine-tracker:data` |
-| Current schema | `8` |
+| Current schema | `9` |
 | Format | JSON-compatible application document |
 | Runtime validation | Zod schemas plus relationship checks |
 | Direct `localStorage` access | Isolated to `BrowserStorageAdapter` |
@@ -364,7 +364,7 @@ The latest detailed verification record is available in [`docs/phase-0-18-verifi
 
 | Document | Subject |
 | --- | --- |
-| [`data-model.md`](docs/data-model.md) | Schema v8 entities, relationships, and lifecycle rules |
+| [`data-model.md`](docs/data-model.md) | Schema v9 entities, relationships, and lifecycle rules |
 | [`daily-score.md`](docs/daily-score.md) | Daily score evidence, weights, and calculations |
 | [`weekly-review.md`](docs/weekly-review.md) | Weekly review methodology and thresholds |
 | [`goals.md`](docs/goals.md) | Goal modes and linked contribution rules |
@@ -384,7 +384,7 @@ The latest detailed verification record is available in [`docs/phase-0-18-verifi
 
 - There is no cloud synchronization or automatic transfer between browsers or devices.
 - Clearing browser site data removes active data and local recovery copies.
-- Notification settings are stored for future support; the application does not currently request notification permission or schedule system notifications.
+- Notifications are best-effort browser notifications. They require explicit permission and the app to have been opened; browser timers may be delayed while the page is suspended, the device sleeps, or the app is closed.
 - PWA installation UI varies by browser and may be hidden in embedded previews.
 - Automated browser coverage currently targets Chromium desktop and mobile profiles.
 - Routine intelligence uses fixed local statistical rules. It is not an AI service and does not make causal claims.
@@ -421,7 +421,7 @@ npx playwright install-deps chromium
 | --- | --- |
 | Application version | `0.18.0` |
 | Roadmap status | Phases 0–18 complete |
-| Storage schema | `8` |
+| Storage schema | `9` |
 | Score algorithm | `v2` |
 | Runtime model | Frontend-only, local-first PWA |
 

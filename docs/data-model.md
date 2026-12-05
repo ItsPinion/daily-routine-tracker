@@ -1,4 +1,4 @@
-# Daily OS data model — schema v8
+# Daily OS data model — schema v9
 
 This document defines the Phase 1 persistence model and its integrity rules. The browser stores one JSON-compatible `AppData` document under `routine-tracker:data`.
 

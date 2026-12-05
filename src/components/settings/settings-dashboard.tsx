@@ -81,7 +81,15 @@ export function SettingsDashboard() {
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermission | "unsupported">("default");
 
   useEffect(() => {
-    setNotificationPermission("Notification" in window ? Notification.permission : "unsupported");
+    let active = true;
+    queueMicrotask(() => {
+      if (active) {
+        setNotificationPermission("Notification" in window ? Notification.permission : "unsupported");
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const enableNotifications = async () => {

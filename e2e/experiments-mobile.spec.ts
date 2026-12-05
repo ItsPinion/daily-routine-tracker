@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { createExperimentHistory } from "./fixtures/experiment-history";
 
 test("routine experiments remain usable through mobile camera navigation", async ({ page }, testInfo) => {

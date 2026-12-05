@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -28,7 +28,12 @@ test("persists appearance, planning, time, and notification settings", async ({ 
   await page.getByRole("button", { name: "Sunday", exact: true }).click();
   await page.getByRole("button", { name: "24-hour", exact: true }).click();
   await page.getByRole("switch", { name: "Task reminders" }).click();
-  await page.getByRole("switch", { name: "Daily review reminder" }).click();
+  await page.getByRole("switch", { name: "Routine reminders" }).click();
+  await page.getByRole("switch", { name: "Daily planning" }).click();
+  await page.getByRole("switch", { name: "Weekly review" }).click();
+  await page.getByLabel("Daily planning time").fill("07:15");
+  await page.getByLabel("Weekly review time").fill("18:30");
+  await page.getByLabel("Weekly review day").selectOption("2");
 
   let settings = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("routine-tracker:data") ?? "null").settings,
@@ -38,7 +43,15 @@ test("persists appearance, planning, time, and notification settings", async ({ 
     defaultRoutineId: "demo_college_day",
     weekStartsOn: 0,
     timeFormat: "24h",
-    notifications: { taskReminders: true, dailyReview: true },
+    notifications: {
+      taskReminders: true,
+      routineReminders: true,
+      dailyPlanning: true,
+      weeklyReview: true,
+      dailyPlanningTime: "07:15",
+      weeklyReviewDay: 2,
+      weeklyReviewTime: "18:30",
+    },
   });
 
   await page.reload();
@@ -47,6 +60,12 @@ test("persists appearance, planning, time, and notification settings", async ({ 
   await expect(page.getByRole("button", { name: "Sunday", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "24-hour", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("switch", { name: "Task reminders" })).toBeChecked();
+  await expect(page.getByRole("switch", { name: "Routine reminders" })).toBeChecked();
+  await expect(page.getByRole("switch", { name: "Daily planning" })).toBeChecked();
+  await expect(page.getByRole("switch", { name: "Weekly review" })).toBeChecked();
+  await expect(page.getByLabel("Daily planning time")).toHaveValue("07:15");
+  await expect(page.getByLabel("Weekly review time")).toHaveValue("18:30");
+  await expect(page.getByLabel("Weekly review day")).toHaveValue("2");
   await expect(page.getByText("Daily OS 0.18.0", { exact: true })).toBeVisible();
   await expect(page.getByText("No cloud connection", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Export data" })).toHaveAttribute("href", "/data#export");

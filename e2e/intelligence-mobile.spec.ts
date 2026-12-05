@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { createIntelligenceHistory } from "./fixtures/intelligence-history";
 
 test("routine intelligence remains readable on mobile", async ({ page }, testInfo) => {

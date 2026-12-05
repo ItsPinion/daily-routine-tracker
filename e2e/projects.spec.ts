@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -61,7 +61,7 @@ test("tracks project progress, time, tasks, and activity from linked execution",
   const project = beforeDelete.projects.find(
     (candidate: { name: string }) => candidate.name === "AI Assistant",
   );
-  expect(beforeDelete.schemaVersion).toBe(8);
+  expect(beforeDelete.schemaVersion).toBe(9);
   expect(project.progress).toBe(84);
 
   await page.getByRole("button", { name: "Delete AI Assistant" }).click();

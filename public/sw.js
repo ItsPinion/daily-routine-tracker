@@ -1,14 +1,13 @@
 /* Generated after build. Do not edit manually. */
 const CACHE_PREFIX = "daily-os-shell-";
-const CACHE_NAME = CACHE_PREFIX + "fc444823650f";
+const CACHE_NAME = CACHE_PREFIX + "e686cf2bee43";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   "/",
-  "/_next/static/FV8wFYfT66hRaUlePDAfP/_buildManifest.js",
-  "/_next/static/FV8wFYfT66hRaUlePDAfP/_clientMiddlewareManifest.js",
-  "/_next/static/FV8wFYfT66hRaUlePDAfP/_ssgManifest.js",
+  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_buildManifest.js",
+  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_clientMiddlewareManifest.js",
+  "/_next/static/bbTtQ1m7MtgTbsKfdVgD9/_ssgManifest.js",
   "/_next/static/chunks/03op7n4k93s17.css",
-  "/_next/static/chunks/04jd0mcxg5wsh.js",
   "/_next/static/chunks/05e7amji--_5a.js",
   "/_next/static/chunks/0cz1d0mv5g_q7.js",
   "/_next/static/chunks/0ebl1s2-6ojco.js",
@@ -16,6 +15,7 @@ const PRECACHE_URLS = [
   "/_next/static/chunks/0i54abk9w7e7z.js",
   "/_next/static/chunks/0i_ujapqvd96q.js",
   "/_next/static/chunks/0yojtalkcl2j4.js",
+  "/_next/static/chunks/0z4a7zmbmy97r.js",
   "/_next/static/chunks/1g3wm5of6zard.js",
   "/_next/static/chunks/1p6s-tm_lufv4.js",
   "/_next/static/chunks/1sc5r_mu_e6kt.js",
@@ -26,13 +26,13 @@ const PRECACHE_URLS = [
   "/_next/static/chunks/26evtfu8v1tn6.js",
   "/_next/static/chunks/2fm_dw43ders-.js",
   "/_next/static/chunks/2i51e627rllld.js",
+  "/_next/static/chunks/2xr-celr0mttp.js",
   "/_next/static/chunks/3byuobrkyz9bj.js",
   "/_next/static/chunks/3fntmmi971322.js",
   "/_next/static/chunks/3le81yv4yinhb.js",
   "/_next/static/chunks/3mc6dra1m0098.js",
   "/_next/static/chunks/3p3if39433mdg.js",
   "/_next/static/chunks/3qlm0iewdlg0j.js",
-  "/_next/static/chunks/3x34l3cansspy.js",
   "/_next/static/chunks/turbopack-04msm49j-xsx_.js",
   "/_next/static/media/favicon.2vob68tjqpejf.ico",
   "/analytics",

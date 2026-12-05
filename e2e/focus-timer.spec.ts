@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -73,6 +73,6 @@ test("focus timer persists across navigation, pause, reload, resume, stop, and c
     );
     return { schema: data.schemaVersion, timer: data.focusTimer, status: task.status, progress: task.progress };
   });
-  expect(completedState).toEqual({ schema: 8, timer: null, status: "completed", progress: 100 });
+  expect(completedState).toEqual({ schema: 9, timer: null, status: "completed", progress: 100 });
   expect(errors).toEqual([]);
 });

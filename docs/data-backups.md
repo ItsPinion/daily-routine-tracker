@@ -11,7 +11,7 @@ Exports are JSON envelopes:
   "application": "daily-routine-tracker",
   "exportedAt": "ISO-8601 timestamp",
   "data": {
-    "schemaVersion": 8
+    "schemaVersion": 9
   }
 }
 ```

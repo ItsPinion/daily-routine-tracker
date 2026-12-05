@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureBrowserErrors(page: Page) {
   const errors: string[] = [];
@@ -28,7 +28,7 @@ test("materializes today once and persists fast task actions across refresh", as
     const raw = window.localStorage.getItem("routine-tracker:data");
     return raw ? JSON.parse(raw) : null;
   });
-  expect(stateBeforeReload.schemaVersion).toBe(8);
+  expect(stateBeforeReload.schemaVersion).toBe(9);
   expect(stateBeforeReload.dailyPlans).toHaveLength(1);
   expect(stateBeforeReload.dailyTaskInstances).toHaveLength(7);
   expect(

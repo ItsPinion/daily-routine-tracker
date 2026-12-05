@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -57,7 +57,7 @@ test("creates a linked goal and derives progress from task quantity", async ({ p
   const goal = beforeDelete.goals.find(
     (candidate: { title: string }) => candidate.title === "Solve 20 problems",
   );
-  expect(beforeDelete.schemaVersion).toBe(8);
+  expect(beforeDelete.schemaVersion).toBe(9);
   expect(goal.currentValue).toBe(15);
 
   await page.getByRole("button", { name: "Delete Solve 20 problems" }).click();

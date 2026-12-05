@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 function captureErrors(page: Page) {
   const errors: string[] = [];
@@ -65,7 +65,7 @@ test("tracks partial work, notes, postpone, skip, miss, reschedule, pause, and r
         instance.snapshot.title === title && instance.date !== tomorrow,
     );
 
-  expect(stored.schemaVersion).toBe(8);
+  expect(stored.schemaVersion).toBe(9);
   expect(byTitle("DSA practice")).toMatchObject({
     status: "partially_completed",
     actualValue: 6,
