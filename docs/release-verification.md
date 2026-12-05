@@ -1,7 +1,7 @@
 # Daily OS — Current release verification
 
-**Verified:** 2026-12-05
-**Application version:** 0.18.0 (development baseline)
+**Verified:** 2026-12-06
+**Application version:** 1.0.0 (stable release)
 **Storage schema:** v9
 **Next.js:** 16.5.0
 **Verification scope:** local 1.0.0 preparation, including product pages, first-run guidance, PWA route precaching, repository policy/docs, and dependency security updates
@@ -17,7 +17,7 @@ A clean dependency install and all local release gates completed successfully:
 | `npm run typecheck` | Pass |
 | `npm run lint` | Pass |
 | `npm test` | Pass — 22 test files, 96 tests |
-| `npm run test:e2e` | Pass — 84 passed, 44 intentional desktop/mobile project skips, 0 failed |
+| E2E suite | Pass — 84 passed, 44 intentional opposite-project skips, 0 failed |
 | `npm run build` | Pass — 19 static pages generated; service worker generated with 57 precached URLs |
 | `npm run test:pwa` | Pass — 1 production offline/PWA workflow |
 | `git diff --check` | Pass |
@@ -33,7 +33,7 @@ The E2E skips are opposite-project exclusions: desktop-only tests are not repeat
 - Added CHANGELOG.md, a release-readiness audit, and a release/tag/deployment/rollback runbook.
 - Updated README with the live product URL, installation guidance, documentation links, and actual application screenshots.
 - Replaced the Settings roadmap phase label with application release status and visible product/support links.
-- Corrected package metadata from 0.1.0 to the documented 0.18.0 development baseline. The 1.0.0 version bump remains deferred until the final release cut.
+- Final release metadata updated to 1.0.0 / Stable; package manifest and lockfile are kept in sync.
 - The PWA manifest now uses the central product name and description. It intentionally has no invented version field because the Web App Manifest standard has no application-version property.
 
 ## Dependency security
@@ -58,15 +58,15 @@ Daily OS remains frontend-only and local-first. No account, hosted database, rem
 
 Notifications remain best-effort while the application is open. Delivery depends on browser permission and in-page timers; a suspended page, device sleep, or closed application can delay or prevent a reminder. The service worker handles clicks for notifications that have been displayed, but it does not independently schedule future notifications after the page closes.
 
-The PWA check was performed in Playwright Chromium on the local production server. It is not a certification across all physical devices or browsers. The new release-preparation changes have not yet been deployed to production.
+The PWA check was performed in Playwright Chromium on the local production server. It is not a certification across all physical devices or browsers. The release candidate is now versioned 1.0.0 / Stable. Production deployment is still pending publication of the verified commit and tag.
 
 ## GitHub Actions and production status
 
-A CI workflow is defined at `.github/workflows/ci.yml`. It runs on pushes to `main`, pull requests targeting `main`, manual dispatch, and version tags matching `v*`. The workflow uses Node.js 22, performs a clean dependency install and dependency audit, installs Playwright Chromium, and runs the six application release gates.
+The CI workflow runs on pushes to main, pull requests targeting main, manual dispatch, and version tags matching v*. It uses Node.js 22 and runs a clean dependency install, dependency audit, typecheck, lint, unit tests, desktop/mobile E2E tests, production build, and PWA workflow.
 
-GitHub Actions run #1 for commit `ee6d908` completed successfully and passed the six application release gates configured at that time. That run predates the dependency-audit step and the current local 1.0.0 preparation changes. The current local changes must be committed and pushed before a new hosted run can verify them.
+The Publish GitHub Release workflow starts on version-tag pushes. It waits for the CI run associated with that exact commit to succeed before creating the GitHub Release from the versioned release notes. A failed or timed-out CI run prevents publication.
 
-The existing Vercel production deployment for `ee6d908` is marked READY. The stable Vercel HTTPS domain `https://itspinions-daily-routine-tracker.vercel.app` is verified and the root page returned HTTP 200 during this audit. The new About, Help, Privacy, and onboarding changes are not live yet. Final launch still requires deploying the verified release tag, smoke-testing the new routes and PWA assets on the public domain, and confirming the previous READY deployment as rollback target.
+The previous Vercel production deployment for commit 5338638 is marked READY and retained as the rollback candidate. The stable Vercel HTTPS domain https://itspinions-daily-routine-tracker.vercel.app is verified and the root page returned HTTP 200 during the audit. The 1.0.0 commit still needs publication, production deployment, and public-route/PWA smoke tests.
 
 ## Reproduction
 

@@ -22,7 +22,7 @@ test("About identifies the product version, release status, and project", async 
   await page.goto("/about");
   await expect(page.getByRole("heading", { name: "Daily OS." })).toBeVisible();
   await expect(page.getByText(`Daily OS ${APP_VERSION}`, { exact: true })).toBeVisible();
-  await expect(page.getByText(`${APP_RELEASE_STATUS} release`)).toBeVisible();
+  await expect(page.getByText(`${APP_RELEASE_STATUS} release`, { exact: true })).toBeVisible();
   await expect(page.getByText(APP_RELEASE_TITLE)).toBeVisible();
   await expect(page.getByText("Designed and developed by ItsPinion")).toBeVisible();
 });

@@ -51,7 +51,7 @@ test("exports, stages, merges, replaces, and explicitly clears local data", asyn
   await expect(page.getByText(/matching IDs/).first()).toBeVisible();
   await page.getByRole("button", { name: "Merge data" }).click();
   await page.getByRole("button", { name: "Merge backup" }).click();
-  await expect(page.getByRole("status")).toContainText("Merged");
+  await expect(page.getByRole("status").filter({ hasText: "Operation complete" })).toContainText("Merged");
 
   let state = await page.evaluate(() => JSON.parse(localStorage.getItem("routine-tracker:data") ?? "null"));
   expect(state.routines.some((routine: { name: string }) => routine.name === "Merge survivor")).toBe(true);
@@ -63,7 +63,7 @@ test("exports, stages, merges, replaces, and explicitly clears local data", asyn
   await expect(page.getByText("Validated backup", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Replace data" }).click();
   await page.getByRole("button", { name: "Replace with backup" }).click();
-  await expect(page.getByRole("status")).toContainText("Restored");
+  await expect(page.getByRole("status").filter({ hasText: "Operation complete" })).toContainText("Restored");
 
   state = await page.evaluate(() => JSON.parse(localStorage.getItem("routine-tracker:data") ?? "null"));
   expect(state.routines.some((routine: { name: string }) => routine.name === "Merge survivor")).toBe(false);
@@ -76,7 +76,7 @@ test("exports, stages, merges, replaces, and explicitly clears local data", asyn
   await page.getByLabel("Clear data confirmation").fill("CLEAR ALL DATA");
   await expect(confirm).toBeEnabled();
   await confirm.click();
-  await expect(page.getByRole("status")).toContainText("recovery copy");
+  await expect(page.getByRole("status").filter({ hasText: "Operation complete" })).toContainText("recovery copy");
 
   state = await page.evaluate(() => ({
     data: JSON.parse(localStorage.getItem("routine-tracker:data") ?? "null"),

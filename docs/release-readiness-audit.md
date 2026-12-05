@@ -17,7 +17,7 @@ At the time of the initial audit, the repository was not ready to call 1.0.0. Th
 
 | Area | Finding | Status |
 | --- | --- | --- |
-| Source version | `src/lib/app-info.ts` and product docs say `0.18.0`; `package.json` and `package-lock.json` say `0.1.0` | Fix required |
+| Source version | Application and package metadata now target 1.0.0 | Updated for release |
 | Schema version | Current storage schema is v9; migration chain is independent of app version | Keep independent |
 | Release identity | Settings footer displays “Phase 18”; no stable/development release status | Fix required |
 | PWA metadata | Manifest, 192/512/maskable icons, Apple touch icon, standalone display, theme colors, offline fallback exist | Verify and retain |
@@ -91,7 +91,7 @@ The following audit findings have now been addressed in the local working tree:
 
 | Area | Current preparation status |
 | --- | --- |
-| Version metadata | `package.json`, `package-lock.json`, and app metadata now agree on `0.18.0`; final `1.0.0` bump remains deferred |
+| Version metadata | Application and package metadata now agree on 1.0.0; release status is Stable | Verified locally |
 | Release identity | Settings no longer shows a roadmap phase; About and Settings expose application version and release status |
 | About | `/about` added with product description, release information, repository link, and ItsPinion project credit |
 | Onboarding | First-run Today state explains create → schedule → execute and links to the guide |
@@ -107,15 +107,12 @@ The following audit findings have now been addressed in the local working tree:
 
 ### Remaining launch gates
 
-- Source license selected and added: GNU AGPL-3.0-or-later (LICENSE).
-- Confirm the displayed credit if “ItsPinion” is not the desired credit.
-- Complete final product review, then bump app/package metadata to `1.0.0` and release status to `Stable`.
-- Commit and push the verified release candidate; run and confirm hosted GitHub Actions for that exact commit.
-- Create annotated tag `v1.0.0` and publish the GitHub Release.
+- Publish the verified 1.0.0 release commit and annotated tag v1.0.0.
+- Confirm the tag-triggered GitHub Actions CI run and automated GitHub Release workflow.
 - Deploy the tagged commit to Vercel production; verify the new routes, PWA manifest/icons/service worker, install/offline behavior, and export/import on the public domain.
 - Retain the preceding READY deployment as the rollback target.
 
-The current production site still serves the prior deployed commit. All product changes described in this update remain local until explicitly published.
+The source license is selected and added, application/package metadata is set to 1.0.0 / Stable, and the local release gates pass. The current production site still serves the previous deployment until the verified release commit is published and deployed.
 
 ### License decision — 2026-12-05
 

@@ -6,7 +6,7 @@ This runbook defines how to prepare, verify, publish, deploy, and recover a Dail
 
 - Application version: Semantic Versioning, for example `1.0.0`
 - Git tag: `v1.0.0`
-- Release title: `Daily OS 1.0.0 — Stable Release`
+- Release title: `Daily OS 1.0 — Stable Release`
 - Storage schema: independently versioned (currently v9)
 
 Do not increment the storage schema merely because the application release changes. A schema increment requires a real data-shape change and a migration with recovery and regression coverage.
@@ -45,14 +45,14 @@ All gates must pass. Document intentional test skips and any remaining browser/d
 After verification, commit all release-preparation changes to `main`. Create an annotated tag pointing to that exact commit:
 
 ```bash
-git tag -a v1.0.0 -m "Daily OS 1.0.0 — Stable Release"
+git tag -a v1.0.0 -m "Daily OS 1.0 — Stable Release"
 ```
 
 Push the verified commit and tag only when the repository owner authorizes publication. Confirm the tag-triggered CI run completes successfully before publishing the release.
 
 ## 4. Publish GitHub Release
 
-Create a GitHub Release from `v1.0.0` with title **Daily OS 1.0.0 — Stable Release**. Include:
+Pushing v1.0.0 starts the Publish GitHub Release workflow. It waits for that tag's CI run to succeed, then creates the GitHub Release from docs/releases/v1.0.0.md with title **Daily OS 1.0 — Stable Release**. The release notes include:
 
 - Product positioning and local-first/privacy model
 - Major user-facing capabilities

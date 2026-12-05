@@ -6,6 +6,22 @@ This project follows Semantic Versioning. Application releases are independent o
 
 ## [Unreleased]
 
+## [1.0.0] — Stable Release (2026-12-06)
+
+Daily OS 1.0 is the first stable release.
+
+### Added
+- Complete local-first routine planning and daily execution workspaces, with first-run onboarding.
+- Dedicated About, Help, and Privacy pages; user guide and privacy documentation.
+- GNU AGPL-3.0-or-later licensing, contribution/security/community policies, and a documented release/rollback process.
+
+### Changed
+- Release status is now Stable and application version is 1.0.0.
+- Improved first-run and empty-state guidance, product links, and release documentation.
+
+### Security
+- Updated Next.js and compatible dependencies; dependency audit reports zero known vulnerabilities at release preparation.
+
 ### Licensing
 - Added GNU AGPL-3.0-or-later. Commercial use is allowed; covered modifications and derivative works remain under AGPL terms, including source availability for modified network services.
 

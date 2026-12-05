@@ -464,13 +464,13 @@ npx playwright install-deps chromium
 
 | Item | Value |
 | --- | --- |
-| Application version | `0.18.0` |
-| Release status | Development |
-| Release title (target) | Daily OS 1.0 — Stable Release |
-| Target stable release | `1.0.0` |
-| Git tag | Not published |
+| Application version | 1.0.0 |
+| Release status | Stable |
+| Release title | Daily OS 1.0 — Stable Release |
+| Stable release | `1.0.0` |
+| Git tag | `v1.0.0` |
 | Storage schema | `9` |
 | Score algorithm | `v2` |
 | Runtime model | Frontend-only, local-first PWA |
 
-Detailed milestone history is available in [`docs/release-history.md`](docs/release-history.md). For launch preparation, see the [release-readiness audit](docs/release-readiness-audit.md) and [release process](docs/release-process.md).
+Release notes are available in [`docs/releases/v1.0.0.md`](docs/releases/v1.0.0.md). Detailed milestone history is available in [`docs/release-history.md`](docs/release-history.md). For release and rollback procedures, see [`docs/release-process.md`](docs/release-process.md).
