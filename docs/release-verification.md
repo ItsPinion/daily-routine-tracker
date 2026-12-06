@@ -4,7 +4,7 @@
 **Application version:** 1.0.0 (stable release)
 **Storage schema:** v9
 **Next.js:** 16.5.0
-**Verification scope:** local 1.0.0 preparation, including product pages, first-run guidance, PWA route precaching, repository policy/docs, and dependency security updates
+**Verification scope:** completed v1.0.0 release, hosted CI, GitHub publication, Vercel production deployment, public routes, PWA/offline behavior, and production data portability
 
 ## Release-gate result
 
@@ -58,15 +58,36 @@ Daily OS remains frontend-only and local-first. No account, hosted database, rem
 
 Notifications remain best-effort while the application is open. Delivery depends on browser permission and in-page timers; a suspended page, device sleep, or closed application can delay or prevent a reminder. The service worker handles clicks for notifications that have been displayed, but it does not independently schedule future notifications after the page closes.
 
-The PWA check was performed in Playwright Chromium on the local production server. It is not a certification across all physical devices or browsers. The release candidate is now versioned 1.0.0 / Stable. Production deployment is still pending publication of the verified commit and tag.
+The PWA workflow was run in Playwright Chromium against the local production build. A separate post-deployment browser smoke test verified service-worker control and offline navigation on the public production site. These checks are not certification across every physical device or browser. See the production smoke-test results below.
 
-## GitHub Actions and production status
+## Publication and production status
 
-The CI workflow runs on pushes to main, pull requests targeting main, manual dispatch, and version tags matching v*. It uses Node.js 22 and runs a clean dependency install, dependency audit, typecheck, lint, unit tests, desktop/mobile E2E tests, production build, and PWA workflow.
+- Release commit: d84d50915d5193848bedefe19db0c97e252a7d5e
+- Annotated tag: v1.0.0, pointing to the release commit above
+- Tag-triggered GitHub Actions CI: successful; all configured gates passed
+- GitHub Release: [Daily OS 1.0 — Stable Release](https://github.com/ItsPinion/daily-routine-tracker/releases/tag/v1.0.0)
+- Automated Publish GitHub Release workflow: successful; it published only after tag CI passed
+- Vercel production deployment: dpl_DFepXD5qHA82WhpuZjJqFNEWyJax, READY, serving the exact release commit
+- Stable URL: https://itspinions-daily-routine-tracker.vercel.app
+- Rollback target: dpl_C9irkFusfawhau1hsQ3pxoW7N6BP, READY, previous commit 5338638
 
-The Publish GitHub Release workflow starts on version-tag pushes. It waits for the CI run associated with that exact commit to succeed before creating the GitHub Release from the versioned release notes. A failed or timed-out CI run prevents publication.
+## Production smoke tests
 
-The previous Vercel production deployment for commit 5338638 is marked READY and retained as the rollback candidate. The stable Vercel HTTPS domain https://itspinions-daily-routine-tracker.vercel.app is verified and the root page returned HTTP 200 during the audit. The 1.0.0 commit still needs publication, production deployment, and public-route/PWA smoke tests.
+The stable production URL was checked after deployment:
+
+| Check | Result |
+| --- | --- |
+| Today, Routines, Data, About, Help, Privacy | HTTP 200 |
+| Web app manifest and service worker | HTTP 200 |
+| 192 px, 512 px, and SVG icons | HTTP 200 |
+| Browser service-worker registration/control | Pass |
+| Offline navigation to Help after installation/cache | Pass |
+| About shows Daily OS 1.0 and Stable | Pass |
+| Production export and import/merge | Pass; schema v9 and synthetic routine restored |
+| Browser page errors during production offline smoke | 0 |
+| Vercel runtime errors in the selected post-deploy hour | None found |
+
+The production export/import and offline checks used isolated temporary browser contexts with synthetic data. They did not access or modify a real user's browser profile. The previous READY Vercel deployment remains available as the rollback candidate.
 
 ## Reproduction
 
