@@ -1,35 +1,21 @@
-<!--
-  Daily OS — GitHub project landing page
-  Keep this file focused on product discovery and the developer quickstart.
-  Detailed implementation documentation lives in /docs.
--->
-
 <div align="center">
-  <img src="./public/icons/icon.svg" width="88" height="88" alt="Daily OS app icon" />
-
+  <img src="./public/icons/icon.svg" width="88" height="88" alt="Daily OS icon" />
   <h1>Daily OS</h1>
-
-  <p><strong>A private, offline-first workspace for planning routines, executing daily work, and learning from real activity.</strong></p>
-
+  <p><strong>Plan your day. Execute with intent. Learn from your activity.</strong></p>
+  <p>A private, offline-first routine and productivity workspace that runs in your browser.</p>
   <p>
     <a href="https://itspinions-daily-routine-tracker.vercel.app"><strong>Live demo</strong></a>
-    ·
-    <a href="#getting-started">Get started</a>
-    ·
-    <a href="./docs/user-guide.md">User guide</a>
-    ·
-    <a href="https://github.com/ItsPinion/daily-routine-tracker/issues">Report an issue</a>
+    · <a href="#quick-start">Quick start</a>
+    · <a href="docs/user-guide.md">User guide</a>
+    · <a href="https://github.com/ItsPinion/daily-routine-tracker/issues">Report a problem</a>
   </p>
-
   <p>
-    <a href="https://github.com/ItsPinion/daily-routine-tracker/actions/workflows/ci.yml"><img src="https://github.com/ItsPinion/daily-routine-tracker/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
-    <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="Version 1.0.0" />
+    <img src="https://github.com/ItsPinion/daily-routine-tracker/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+    <img src="https://img.shields.io/badge/version-1.0.0-5050c5" alt="Version 1.0.0" />
     <img src="https://img.shields.io/badge/status-stable-success" alt="Stable release" />
     <img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue" alt="AGPL-3.0-or-later license" />
   </p>
 </div>
-
----
 
 <p align="center">
   <img src="./docs/images/daily-os-dashboard.png" alt="Daily OS Today dashboard showing the daily workspace" width="100%" />
@@ -37,36 +23,47 @@
 
 ## What is Daily OS?
 
-Daily OS turns reusable routines into daily plans, helps you record what actually happened, and uses that history to show timelines, progress, reviews, and routine insights.
+Daily OS turns reusable routines into structured daily plans, gives you practical controls to execute that work, and helps you review what actually happened. It brings routines, tasks, focus time, goals, projects, timelines, and evidence-based insights into one workspace.
 
-It is a frontend-only, local-first application. Your routines and activity records stay in your browser profile; there is no account, cloud database, or cross-device synchronization.
+It is designed for personal use without accounts or cloud dependency. Your records stay in the browser profile where you use the app, and you remain in control of exporting, importing, and deleting them.
 
 ## Features
 
-| Plan | Execute |
-| --- | --- |
-| Build reusable routines with schedules, recurrence, priorities, and categories. | Generate a daily plan and track completion, partial progress, time, notes, and schedule changes. |
-| Preserve historical daily task snapshots when templates change. | Use a persistent focus timer and keep planned time separate from actual activity. |
+<table>
+  <tr>
+    <td width="50%">
+      <h3>Plan with routines</h3>
+      <p>Create reusable routines, organize tasks, set schedules and priorities, and generate a plan for each day.</p>
+      <img src="./docs/images/daily-os-routines.png" alt="Daily OS routine builder" width="100%" />
+    </td>
+    <td width="50%">
+      <h3>Execute daily work</h3>
+      <p>Start, pause, complete, skip, postpone, or reschedule tasks. Track progress, actual time, and notes.</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>Review your activity</h3>
+      <p>Use timelines, daily and weekly reviews, completion metrics, and planned-versus-actual analysis to understand your work.</p>
+    </td>
+    <td>
+      <h3>Track goals and projects</h3>
+      <p>Connect tasks to goals and projects, follow progress, and review recorded effort and activity.</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>Learn from patterns</h3>
+      <p>Inspect routine experiments and deterministic insights that appear only after defined evidence thresholds are met.</p>
+    </td>
+    <td>
+      <h3>Work offline and own your data</h3>
+      <p>Install the PWA, use cached application routes offline, and export or restore your local data as JSON.</p>
+    </td>
+  </tr>
+</table>
 
-| Understand | Improve |
-| --- | --- |
-| Review timelines, daily scores, analytics, and weekly summaries. | Track goals and projects, compare routine versions, and inspect evidence-based patterns. |
-| Compare planned and actual activity by category. | Use deterministic insights with explicit evidence thresholds—not AI-generated claims. |
-
-| Own your data | Work offline |
-| --- | --- |
-| Export JSON, validate imports, merge or replace records, and recover from mistakes. | Install the PWA and use cached application routes and assets without a connection. |
-| Keep control of your browser-local data. | The service worker caches application files, not personal records. |
-
-## Product preview
-
-<p align="center">
-  <img src="./docs/images/daily-os-routines.png" alt="Daily OS routine builder" width="100%" />
-</p>
-
-Daily OS includes dedicated workspaces for Today, Routines, Timeline, Analytics, Goals, Projects, Insights, Experiments, Data, and Settings. See the [user guide](./docs/user-guide.md) for the everyday workflow.
-
-## Getting started
+## Quick start
 
 ### Requirements
 
@@ -84,7 +81,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Development mode seeds demo data when browser storage is empty. Production starts with an empty workspace.
+Development mode creates demo data when the browser storage is empty. Production starts with an empty workspace.
 
 ### Production build
 
@@ -93,63 +90,64 @@ npm run build
 npm run start
 ```
 
-The build generates the service worker and its content-derived cache manifest.
+The build generates the service worker used for offline application navigation. For installation and offline usage, see the [PWA guide](docs/offline-pwa.md).
 
 ## Technology stack
 
-| Area | Technology |
+| Technology | Role |
 | --- | --- |
-| Application | Next.js 16 App Router, React 19 |
-| Language | TypeScript 5 (strict) |
-| Styling | Tailwind CSS 4 |
-| Validation | Zod 4 |
-| UI primitives | Radix UI |
-| Charts and icons | Recharts, Lucide React |
-| Unit tests | Vitest |
-| Browser and PWA tests | Playwright, axe-core |
-| Persistence | Browser localStorage |
-| Offline support | Generated service worker and web app manifest |
+| Next.js 16 and React 19 | Application routing and UI |
+| TypeScript 5 | Strict application and domain types |
+| Tailwind CSS 4 | Styling and design tokens |
+| Zod 4 | Runtime data validation |
+| Radix UI | Accessible interface primitives |
+| Recharts and Lucide | Charts and icons |
+| Vitest | Unit and integration tests |
+| Playwright and axe-core | Browser, PWA, and accessibility tests |
+| Browser localStorage | Local persistence |
 
 ## Architecture
 
-Daily OS keeps UI, domain rules, and persistence separate. Components interact with feature hooks and actions; domain calculations remain deterministic; a validated repository owns the storage boundary.
+Daily OS keeps its UI, domain rules, and persistence separate:
 
 ```text
 Next.js routes and React components
-                |
-                v
-         Feature hooks/actions
-                |
-                v
-     Deterministic domain logic
-                |
-                v
-      Validated local repository
-                |
-                v
+                │
+                ▼
+          feature actions
+                │
+                ▼
+       domain calculations
+                │
+                ▼
+      validated local repository
+                │
+                ▼
        BrowserStorageAdapter
-                |
-                v
-            localStorage
+                │
+                ▼
+           localStorage
 ```
 
-Routine templates are mutable. Daily task instances contain frozen snapshots, so changing a template affects future plans without rewriting history.
+Routine templates generate daily task snapshots. Those snapshots preserve the context of the day they were created for, so changing a routine affects future plans without silently rewriting historical activity.
 
-The application has no runtime backend or API dependency for scheduling, scoring, analytics, storage, authentication, or synchronization. For implementation details, see [architecture and data model documentation](./docs/data-model.md).
+There is no runtime backend for accounts, scheduling, analytics, storage, or synchronization. The hosted site delivers the application; personal records remain in the local browser profile.
+
+For the full storage contract, data lifecycle, migrations, and recovery behavior, see the [data model](docs/data-model.md) and [backup and recovery guide](docs/data-backups.md).
 
 ## Privacy and data ownership
 
-- Personal records are stored in the browser profile's `localStorage`.
-- No account, cloud database, or automatic cross-device sync is provided.
-- The service worker caches the application shell and assets, not personal records.
-- JSON export is generated in the browser; imports are validated and previewed before confirmation.
-- Clearing browser site data can remove active data and local recovery copies. Export a backup before changing browsers or devices.
+- No account or authentication is required.
+- Personal records are stored in browser `localStorage`.
+- There is no cloud database or automatic cross-device synchronization.
+- You can export and import your application data from the Data workspace.
+- Clearing browser site data also removes local records and recovery copies. Export a backup first.
 
-Read the full [privacy and data ownership explanation](./docs/privacy.md) and [backup and restore guide](./docs/data-backups.md).
+Read the complete [privacy explanation](docs/privacy.md) before using the application with important personal records.
 
 ## Testing
 
-Run the release checks locally:
+The project includes unit, integration, end-to-end, accessibility, and production PWA coverage.
 
 ```bash
 npm run typecheck
@@ -160,45 +158,47 @@ npm run build
 npm run test:pwa
 ```
 
-The test suite covers storage validation and migrations, historical snapshot integrity, domain calculations, desktop/mobile workflows, accessibility checks, production builds, and offline PWA behavior.
-
-See the [current release verification](./docs/release-verification.md) for the recorded results and scope. Browser automation targets Chromium desktop and mobile profiles; it is not certification across every browser or physical device.
+The current release verification and its scope are documented in [release verification](docs/release-verification.md).
 
 ## Documentation
 
-| Guide | Covers |
+The README is the project overview. Detailed implementation and user documentation lives in `docs/`.
+
+| Guide | What it covers |
 | --- | --- |
-| [User guide](./docs/user-guide.md) | First routine, daily workflow, installation, backup, restore, troubleshooting |
-| [Privacy](./docs/privacy.md) | Local storage, network requests, permissions, deletion, data ownership |
-| [Data model](./docs/data-model.md) | Schema, entities, relationships, lifecycle rules |
-| [Backups and recovery](./docs/data-backups.md) | Export, import, merge, replace, recovery |
-| [Offline and PWA](./docs/offline-pwa.md) | Manifest, service worker, caching, offline navigation |
-| [Daily score](./docs/daily-score.md) | Score inputs, weights, and calculations |
-| [Weekly review](./docs/weekly-review.md) | Review methodology and evidence thresholds |
-| [Routine intelligence](./docs/routine-intelligence.md) | Deterministic pattern detection and suggestions |
-| [Routine experiments](./docs/routine-experiments.md) | Version attribution and comparison methodology |
-| [Release verification](./docs/release-verification.md) | CI, production checks, verification scope |
-| [Release process](./docs/release-process.md) | Prepare, verify, tag, publish, deploy, and rollback |
+| [User guide](docs/user-guide.md) | First routine, daily workflow, installation, backup, restore, and troubleshooting |
+| [Privacy](docs/privacy.md) | Local storage, network behavior, permissions, and data ownership |
+| [Data model](docs/data-model.md) | Schema, entities, relationships, and lifecycle rules |
+| [Backups and recovery](docs/data-backups.md) | Export, import, merge, replace, and recovery |
+| [Offline PWA](docs/offline-pwa.md) | Manifest, caching, connectivity, and offline navigation |
+| [Daily score](docs/daily-score.md) | Score evidence, weights, and calculations |
+| [Weekly review](docs/weekly-review.md) | Review methodology and evidence thresholds |
+| [Goals](docs/goals.md) · [Projects](docs/projects.md) | Progress and contribution rules |
+| [Routine intelligence](docs/routine-intelligence.md) | Pattern thresholds and deterministic suggestions |
+| [Routine experiments](docs/routine-experiments.md) | Version attribution and comparison |
+| [Planned vs actual](docs/planned-vs-actual.md) | Estimation error and execution analysis |
+| [Release verification](docs/release-verification.md) · [Release process](docs/release-process.md) | Quality gates, publishing, deployment, and rollback |
+| [Release notes](docs/releases/v1.0.0.md) · [Changelog](CHANGELOG.md) | Stable release details and version history |
 
-## Contributing
+For contributors, start with [CONTRIBUTING.md](CONTRIBUTING.md). Review the [architecture and domain docs](docs/) before changing data behavior.
 
-Issues and pull requests are welcome. Before proposing a change, read [CONTRIBUTING.md](./CONTRIBUTING.md). Security vulnerabilities should be reported according to [SECURITY.md](./SECURITY.md). Community participation follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+## Contributing and security
 
-- [Open an issue](https://github.com/ItsPinion/daily-routine-tracker/issues)
-- [Browse the source](https://github.com/ItsPinion/daily-routine-tracker)
+Issues and pull requests are welcome. Please read:
 
-## Release
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
 
-**Daily OS 1.0.0 — Stable**
-
-See the [v1.0.0 release notes](./docs/releases/v1.0.0.md) and [GitHub Release](https://github.com/ItsPinion/daily-routine-tracker/releases/tag/v1.0.0).
+Report bugs and request features through [GitHub Issues](https://github.com/ItsPinion/daily-routine-tracker/issues).
 
 ## License
 
-Daily OS is licensed under the [GNU Affero General Public License v3.0 or later](./LICENSE) (AGPL-3.0-or-later). Commercial use is permitted subject to the license's copyleft and network-source requirements. See the license text for the complete terms.
+Daily OS is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (`AGPL-3.0-or-later`). Commercial use is permitted under the license terms. Modified network-hosted versions must offer users access to the corresponding source code. See the [official license text](https://www.gnu.org/licenses/agpl-3.0.en.html).
 
 ---
 
 <div align="center">
-  <sub>Designed and developed by <a href="https://github.com/ItsPinion">ItsPinion</a>.</sub>
+  <sub>Daily OS 1.0.0 · Stable · Built by <a href="https://github.com/ItsPinion">ItsPinion</a></sub>
 </div>
