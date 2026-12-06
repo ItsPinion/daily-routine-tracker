@@ -14,6 +14,7 @@
     <img src="https://img.shields.io/badge/version-1.0.0-5050c5" alt="Version 1.0.0" />
     <img src="https://img.shields.io/badge/status-stable-success" alt="Stable release" />
     <img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue" alt="AGPL-3.0-or-later license" />
+    <a href="https://github.com/ItsPinion/daily-routine-tracker/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-informational" alt="View Daily OS v1.0.0 release" /></a>
   </p>
 </div>
 
@@ -29,39 +30,40 @@ It is designed for personal use without accounts or cloud dependency. Your recor
 
 ## Features
 
-<table>
-  <tr>
-    <td width="50%">
-      <h3>Plan with routines</h3>
-      <p>Create reusable routines, organize tasks, set schedules and priorities, and generate a plan for each day.</p>
-      <img src="./docs/images/daily-os-routines.png" alt="Daily OS routine builder" width="100%" />
-    </td>
-    <td width="50%">
-      <h3>Execute daily work</h3>
-      <p>Start, pause, complete, skip, postpone, or reschedule tasks. Track progress, actual time, and notes.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Review your activity</h3>
-      <p>Use timelines, daily and weekly reviews, completion metrics, and planned-versus-actual analysis to understand your work.</p>
-    </td>
-    <td>
-      <h3>Track goals and projects</h3>
-      <p>Connect tasks to goals and projects, follow progress, and review recorded effort and activity.</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h3>Learn from patterns</h3>
-      <p>Inspect routine experiments and deterministic insights that appear only after defined evidence thresholds are met.</p>
-    </td>
-    <td>
-      <h3>Work offline and own your data</h3>
-      <p>Install the PWA, use cached application routes offline, and export or restore your local data as JSON.</p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" valign="top">
+        <h3>Plan with routines</h3>
+        <p>Create reusable routines, organize tasks, configure schedules and priorities, and generate a plan for each day.</p>
+      </td>
+      <td width="50%" valign="top">
+        <h3>Execute daily work</h3>
+        <p>Start, pause, complete, skip, postpone, or reschedule tasks while recording progress, actual time, and notes.</p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <h3>Review your activity</h3>
+        <p>Use chronological timelines, daily and weekly reviews, completion metrics, and planned-versus-actual analysis.</p>
+      </td>
+      <td width="50%" valign="top">
+        <h3>Track goals and projects</h3>
+        <p>Connect tasks to goals and projects, follow progress, and review recorded effort and activity history.</p>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <h3>Learn from patterns</h3>
+        <p>Inspect routine experiments and deterministic insights that appear only after defined evidence thresholds are met.</p>
+      </td>
+      <td width="50%" valign="top">
+        <h3>Work offline and own your data</h3>
+        <p>Install the PWA, use cached application routes offline, and export or restore browser-local data as JSON.</p>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ## Quick start
 
@@ -200,5 +202,5 @@ Daily OS is licensed under the [GNU Affero General Public License v3.0 or later]
 ---
 
 <div align="center">
-  <sub>Daily OS 1.0.0 · Stable · Built by <a href="https://github.com/ItsPinion">ItsPinion</a></sub>
+  <sub><a href="https://github.com/ItsPinion/daily-routine-tracker/releases/tag/v1.0.0">View Daily OS 1.0.0 — Stable Release</a> · Built by <a href="https://github.com/ItsPinion">ItsPinion</a></sub>
 </div>
